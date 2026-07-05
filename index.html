@@ -1,729 +1,1933 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FWD Future Me – Grab Your Future</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#0f0a02;color:#fff;min-height:100vh;overflow-x:hidden;}
-.screen{display:none;min-height:100vh;}
-.screen.active{display:flex;flex-direction:column;align-items:center;}
-.fwd-logo .future-me{font-size:10px;font-weight:700;color:#f90;letter-spacing:1px;}
-.fwd-logo .fwd{font-size:22px;font-weight:900;color:#f90;letter-spacing:2px;}
-.fwd-logo .grab{font-size:9px;color:#f90;letter-spacing:1px;}
-.game-badge{background:#1e1508;border:2px solid #f90;border-radius:8px;padding:4px 10px;text-align:center;}
-.game-badge .lbl{font-size:9px;color:#f90;font-weight:700;letter-spacing:1px;}
-.game-badge .val{font-size:13px;font-weight:900;color:#fff;}
-.footer-tag{text-align:center;padding:14px;font-size:13px;color:#666;}
-.footer-tag span{color:#f90;font-style:italic;font-weight:700;}
-.back-btn{background:transparent;border:1px solid #444;border-radius:8px;padding:5px 12px;color:#888;font-size:12px;cursor:pointer;margin-bottom:10px;align-self:flex-start;}
-.back-btn:hover{border-color:#f90;color:#f90;}
-.primary-btn{background:#f90;color:#0f0a02;border:none;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px;width:100%;}
-.primary-btn:hover{background:#ffb020;}
-.primary-btn:disabled{background:#444;color:#777;cursor:not-allowed;}
-.outline-btn{background:transparent;border:2px solid #f90;color:#f90;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;}
-.outline-btn:hover{background:#2a1208;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FWD Future Me – Grab Your Future</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ── HOME ── */
-#home{background:radial-gradient(ellipse at 50% 30%,#2a1500 0%,#0f0a02 70%);justify-content:center;padding:40px 20px;}
-.home-inner{display:flex;flex-direction:column;align-items:center;max-width:820px;width:100%;}
-.home-logo-big{text-align:center;margin-bottom:6px;}
-.home-logo-big .fm{font-size:13px;font-weight:700;color:#f90;letter-spacing:3px;}
-.home-logo-big .fw{font-size:52px;font-weight:900;color:#f90;letter-spacing:4px;line-height:1;}
-.home-logo-big .gb{font-size:11px;color:#f90;letter-spacing:2px;}
-.home-tag{font-size:26px;font-weight:900;text-align:center;margin:18px 0 6px;line-height:1.25;}
-.home-tag span{color:#f90;}
-.home-sub{font-size:14px;color:#aaa;text-align:center;margin-bottom:36px;}
-.game-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;margin-bottom:36px;}
-.game-card{background:#1a1208;border:2px solid #333;border-radius:16px;padding:22px 18px;width:238px;cursor:pointer;transition:transform .2s,border-color .2s;}
-.game-card:hover{transform:translateY(-4px);border-color:#f90;}
-.zone-tag{font-size:10px;color:#f90;font-weight:700;letter-spacing:2px;margin-bottom:8px;}
-.game-card .gi{font-size:34px;margin-bottom:10px;}
-.game-card h3{font-size:15px;font-weight:800;color:#f90;margin-bottom:5px;text-transform:uppercase;}
-.game-card p{font-size:12px;color:#999;line-height:1.5;}
-.game-card .play-btn{margin-top:14px;background:#f90;color:#0f0a02;border:none;border-radius:8px;padding:8px 20px;font-size:13px;font-weight:800;cursor:pointer;width:100%;text-transform:uppercase;}
-.game-card .play-btn:hover{background:#ffb020;}
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0a02;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-/* ════════════════════════════════
+    .screen {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fwd-logo .future-me {
+      font-size: 10px;
+      font-weight: 700;
+      color: #f90;
+      letter-spacing: 1px;
+    }
+
+    .fwd-logo .fwd {
+      font-size: 22px;
+      font-weight: 900;
+      color: #f90;
+      letter-spacing: 2px;
+    }
+
+    .fwd-logo .grab {
+      font-size: 9px;
+      color: #f90;
+      letter-spacing: 1px;
+    }
+
+    .game-badge {
+      background: #1e1508;
+      border: 2px solid #f90;
+      border-radius: 8px;
+      padding: 4px 10px;
+      text-align: center;
+    }
+
+    .game-badge .lbl {
+      font-size: 9px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .game-badge .val {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .footer-tag {
+      text-align: center;
+      padding: 14px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .footer-tag span {
+      color: #f90;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 5px 12px;
+      color: #888;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .back-btn:hover {
+      border-color: #f90;
+      color: #f90;
+    }
+
+    .primary-btn {
+      background: #f90;
+      color: #0f0a02;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      width: 100%;
+    }
+
+    .primary-btn:hover {
+      background: #ffb020;
+    }
+
+    .primary-btn:disabled {
+      background: #444;
+      color: #777;
+      cursor: not-allowed;
+    }
+
+    .outline-btn {
+      background: transparent;
+      border: 2px solid #f90;
+      color: #f90;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .outline-btn:hover {
+      background: #2a1208;
+    }
+
+    /* ── HOME ── */
+    #home {
+      background: radial-gradient(ellipse at 50% 30%, #2a1500 0%, #0f0a02 70%);
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .home-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .home-logo-big {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .home-logo-big .fm {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f90;
+      letter-spacing: 3px;
+    }
+
+    .home-logo-big .fw {
+      font-size: 52px;
+      font-weight: 900;
+      color: #f90;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .home-logo-big .gb {
+      font-size: 11px;
+      color: #f90;
+      letter-spacing: 2px;
+    }
+
+    .home-tag {
+      font-size: 26px;
+      font-weight: 900;
+      text-align: center;
+      margin: 18px 0 6px;
+      line-height: 1.25;
+    }
+
+    .home-tag span {
+      color: #f90;
+    }
+
+    .home-sub {
+      font-size: 14px;
+      color: #aaa;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .game-cards {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 36px;
+    }
+
+    .game-card {
+      background: #1a1208;
+      border: 2px solid #333;
+      border-radius: 16px;
+      padding: 22px 18px;
+      width: 238px;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: #f90;
+    }
+
+    .zone-tag {
+      font-size: 10px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .game-card .gi {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .game-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f90;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .game-card p {
+      font-size: 12px;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    .game-card .play-btn {
+      margin-top: 14px;
+      background: #f90;
+      color: #0f0a02;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      text-transform: uppercase;
+    }
+
+    .game-card .play-btn:hover {
+      background: #ffb020;
+    }
+
+    /* ════════════════════════════════
    GAME 1 — MYTH OR TRUTH
    ════════════════════════════════ */
-#game1{background:#1a1208;}
-.g1-wrap{max-width:480px;width:100%;padding:16px;flex:1;display:flex;flex-direction:column;}
-.g1-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.g1-title .main{font-size:18px;font-weight:900;color:#f90;text-transform:uppercase;letter-spacing:1px;}
-.g1-title .main span{color:#fff;}
-.g1-title .sub{font-size:10px;color:#aaa;margin-top:2px;text-align:center;}
+    #game1 {
+      background: #1a1208;
+    }
 
-/* ── Card sits above the drop zones in normal flow ── */
-.g1-card-area{
-  width:100%;display:flex;align-items:center;justify-content:center;
-  margin-bottom:12px;min-height:110px;
-}
-.g1-floating-card{
-  background:#f5e8c8;border-radius:14px;border:3px solid #f90;
-  padding:22px 18px 18px;text-align:center;cursor:grab;
-  position:absolute;           /* absolute inside g1-card-area */
-  z-index:50;touch-action:none;user-select:none;
-  width:220px;
-  box-shadow:0 6px 24px rgba(0,0,0,.5);
-  transition:box-shadow .15s,opacity .25s;
-}
-.g1-floating-card.dragging{cursor:grabbing;box-shadow:0 14px 40px rgba(0,0,0,.75);}
-.g1-floating-card.snap-anim{transition:left .22s,top .22s,transform .22s;}
-/* container that the card is absolutely positioned relative to */
-.g1-drag-container{
-  position:relative;
-  width:100%;
-  overflow:visible;
-}
-.qq{font-size:22px;color:#d4a020;font-family:serif;line-height:1;position:absolute;}
-.qq.open{top:8px;left:10px;}
-.qq.close{bottom:6px;right:10px;}
-.g1-q-text{font-size:13px;font-weight:800;color:#1a1208;line-height:1.4;padding:0 12px;}
+    .g1-wrap {
+      max-width: 480px;
+      width: 100%;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
-/* Drop zone row — below the card placeholder space */
-.drop-row{display:flex;gap:12px;width:100%;height:130px;}
-.drop-zone{flex:1;border-radius:14px;border:2.5px dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .2s,border-color .2s,transform .15s;position:relative;overflow:hidden;}
-.drop-zone.myth-zone{border-color:#a04020;}
-.drop-zone.truth-zone{border-color:#208050;}
-.drop-zone.dz-hover.myth-zone{background:rgba(255,100,20,.12);border-color:#f90;border-style:solid;transform:scale(1.03);}
-.drop-zone.dz-hover.truth-zone{background:rgba(20,220,100,.1);border-color:#0d0;border-style:solid;transform:scale(1.03);}
-.drop-zone.dz-correct{background:rgba(0,200,100,.2);border-color:#0c9;border-style:solid;}
-.drop-zone.dz-wrong{background:rgba(220,50,20,.2);border-color:#e55;border-style:solid;}
-.dz-icon{font-size:26px;}
-.dz-label{font-size:14px;font-weight:800;}
-.dz-sub{font-size:10px;color:#888;}
-.myth-zone .dz-icon,.myth-zone .dz-label{color:#f90;}
-.truth-zone .dz-icon,.truth-zone .dz-label{color:#0c9;}
-.dz-feedback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:1px;border-radius:12px;}
-.dz-feedback.show{display:flex;}
-.dz-feedback.correct{background:rgba(0,180,80,.9);color:#fff;}
-.dz-feedback.wrong{background:rgba(200,40,20,.9);color:#fff;}
-.dz-feedback-sub{font-size:11px;font-weight:400;letter-spacing:0;padding:0 10px;text-align:center;}
+    .g1-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
 
-.g1-hint{text-align:center;font-size:11px;color:#777;margin-bottom:8px;}
-.g1-hint span{color:#f90;}
-.next-btn{display:none;width:100%;background:#f90;color:#1a1208;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px;letter-spacing:1px;text-transform:uppercase;}
-.next-btn:hover{background:#ffb020;}
-.next-btn.show{display:block;}
-.timer-row{display:flex;justify-content:center;margin:8px 0;}
-.timer-pill{background:#2a1f0a;border:1px solid #555;border-radius:30px;padding:5px 16px;font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:7px;}
-.timer-pill.urgent{color:#f33;border-color:#f33;}
-.g1-bottom{display:flex;align-items:center;gap:10px;}
-.stars-box .stars-lbl{font-size:9px;color:#888;font-weight:700;letter-spacing:1px;}
-.star-row .star{font-size:16px;color:#444;}
-.star-row .star.lit{color:#f90;}
-.story-card{flex:1;background:#2a1f0a;border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:9px;}
-.story-tag{font-size:9px;color:#f90;font-weight:700;letter-spacing:1px;}
-.story-q{font-size:11px;color:#ccc;line-height:1.4;margin:2px 0;}
-.story-name{font-size:10px;color:#888;}
+    .g1-title .main {
+      font-size: 18px;
+      font-weight: 900;
+      color: #f90;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-/* gameover */
-.gameover-panel{display:none;flex-direction:column;align-items:center;text-align:center;padding:30px 0;}
-.gameover-panel.show{display:flex;}
-.go-title{font-size:26px;font-weight:900;color:#f90;margin-bottom:6px;}
-.go-score{font-size:52px;font-weight:900;color:#fff;margin:10px 0;}
-.go-msg{font-size:13px;color:#aaa;margin-bottom:20px;}
-.go-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
-.go-btn{background:#f90;color:#0f0a02;border:none;border-radius:10px;padding:11px 24px;font-size:13px;font-weight:800;cursor:pointer;text-transform:uppercase;}
-.go-btn:hover{background:#ffb020;}
-.go-btn.ol{background:transparent;border:2px solid #f90;color:#f90;}
-.go-btn.ol:hover{background:#2a1208;}
+    .g1-title .main span {
+      color: #fff;
+    }
 
-/* ════════════════════════════════
+    .g1-title .sub {
+      font-size: 10px;
+      color: #aaa;
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    /* ── Card sits above the drop zones in normal flow ── */
+    .g1-card-area {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      min-height: 110px;
+    }
+
+    .g1-floating-card {
+      background: #f5e8c8;
+      border-radius: 14px;
+      border: 3px solid #f90;
+      padding: 22px 18px 18px;
+      text-align: center;
+      cursor: grab;
+      position: absolute;
+      /* absolute inside g1-card-area */
+      z-index: 50;
+      touch-action: none;
+      user-select: none;
+      width: 220px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+      transition: box-shadow .15s, opacity .25s;
+    }
+
+    .g1-floating-card.dragging {
+      cursor: grabbing;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .75);
+    }
+
+    .g1-floating-card.snap-anim {
+      transition: left .22s, top .22s, transform .22s;
+    }
+
+    /* container that the card is absolutely positioned relative to */
+    .g1-drag-container {
+      position: relative;
+      width: 100%;
+      overflow: visible;
+    }
+
+    .qq {
+      font-size: 22px;
+      color: #d4a020;
+      font-family: serif;
+      line-height: 1;
+      position: absolute;
+    }
+
+    .qq.open {
+      top: 8px;
+      left: 10px;
+    }
+
+    .qq.close {
+      bottom: 6px;
+      right: 10px;
+    }
+
+    .g1-q-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1a1208;
+      line-height: 1.4;
+      padding: 0 12px;
+    }
+
+    /* Drop zone row — below the card placeholder space */
+    .drop-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      height: 130px;
+    }
+
+    .drop-zone {
+      flex: 1;
+      border-radius: 14px;
+      border: 2.5px dashed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background .2s, border-color .2s, transform .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drop-zone.myth-zone {
+      border-color: #a04020;
+    }
+
+    .drop-zone.truth-zone {
+      border-color: #208050;
+    }
+
+    .drop-zone.dz-hover.myth-zone {
+      background: rgba(255, 100, 20, .12);
+      border-color: #f90;
+      border-style: solid;
+      transform: scale(1.03);
+    }
+
+    .drop-zone.dz-hover.truth-zone {
+      background: rgba(20, 220, 100, .1);
+      border-color: #0d0;
+      border-style: solid;
+      transform: scale(1.03);
+    }
+
+    .drop-zone.dz-correct {
+      background: rgba(0, 200, 100, .2);
+      border-color: #0c9;
+      border-style: solid;
+    }
+
+    .drop-zone.dz-wrong {
+      background: rgba(220, 50, 20, .2);
+      border-color: #e55;
+      border-style: solid;
+    }
+
+    .dz-icon {
+      font-size: 26px;
+    }
+
+    .dz-label {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .dz-sub {
+      font-size: 10px;
+      color: #888;
+    }
+
+    .myth-zone .dz-icon,
+    .myth-zone .dz-label {
+      color: #f90;
+    }
+
+    .truth-zone .dz-icon,
+    .truth-zone .dz-label {
+      color: #0c9;
+    }
+
+    .dz-feedback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 12px;
+    }
+
+    .dz-feedback.show {
+      display: flex;
+    }
+
+    .dz-feedback.correct {
+      background: rgba(0, 180, 80, .9);
+      color: #fff;
+    }
+
+    .dz-feedback.wrong {
+      background: rgba(200, 40, 20, .9);
+      color: #fff;
+    }
+
+    .dz-feedback-sub {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    .g1-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .g1-hint span {
+      color: #f90;
+    }
+
+    .next-btn {
+      display: none;
+      width: 100%;
+      background: #f90;
+      color: #1a1208;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .next-btn:hover {
+      background: #ffb020;
+    }
+
+    .next-btn.show {
+      display: block;
+    }
+
+    .timer-row {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .timer-pill {
+      background: #2a1f0a;
+      border: 1px solid #555;
+      border-radius: 30px;
+      padding: 5px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .timer-pill.urgent {
+      color: #f33;
+      border-color: #f33;
+    }
+
+    .g1-bottom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stars-box .stars-lbl {
+      font-size: 9px;
+      color: #888;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .star-row .star {
+      font-size: 16px;
+      color: #444;
+    }
+
+    .star-row .star.lit {
+      color: #f90;
+    }
+
+    .story-card {
+      flex: 1;
+      background: #2a1f0a;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .story-tag {
+      font-size: 9px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .story-q {
+      font-size: 11px;
+      color: #ccc;
+      line-height: 1.4;
+      margin: 2px 0;
+    }
+
+    .story-name {
+      font-size: 10px;
+      color: #888;
+    }
+
+    /* gameover */
+    .gameover-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .gameover-panel.show {
+      display: flex;
+    }
+
+    .go-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #f90;
+      margin-bottom: 6px;
+    }
+
+    .go-score {
+      font-size: 52px;
+      font-weight: 900;
+      color: #fff;
+      margin: 10px 0;
+    }
+
+    .go-msg {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .go-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .go-btn {
+      background: #f90;
+      color: #0f0a02;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 24px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .go-btn:hover {
+      background: #ffb020;
+    }
+
+    .go-btn.ol {
+      background: transparent;
+      border: 2px solid #f90;
+      color: #f90;
+    }
+
+    .go-btn.ol:hover {
+      background: #2a1208;
+    }
+
+    /* ════════════════════════════════
    GAME 2 — GRAB YOUR SUCCESS
    ════════════════════════════════ */
-#game2{background:#0d0d1a;}
-.g2-wrap{max-width:560px;width:100%;padding:16px;flex:1;display:flex;flex-direction:column;}
-.g2-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.g2-title .main{font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:1px;}
-.g2-title .main span{color:#f90;}
-.g2-title .sub{font-size:10px;color:#aaa;margin-top:2px;}
-.step-lbl{font-size:10px;color:#f90;font-weight:700;letter-spacing:1px;margin-bottom:5px;}
-.step-desc{font-size:12px;color:#bbb;margin-bottom:12px;}
-.sel-count{font-size:11px;color:#888;margin-bottom:10px;}
-.sel-count span{color:#f90;font-weight:700;}
-.values-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:16px;}
-.val-btn{background:#1a1a2a;border:2px solid #333;border-radius:10px;padding:9px 3px;text-align:center;cursor:pointer;transition:transform .1s,border-color .2s,background .2s;}
-.val-btn:hover{border-color:#f90;transform:scale(1.05);}
-.val-btn.selected{background:#2a1f0a;border-color:#f90;}
-.val-btn.vdisabled:not(.selected){opacity:.35;cursor:not-allowed;transform:none;}
-.val-icon{font-size:18px;margin-bottom:3px;}
-.val-name{font-size:9px;font-weight:700;color:#ccc;}
-.val-btn.selected .val-name{color:#f90;}
-.top5-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;min-height:28px;}
-.pill{background:#2a1f0a;border:1px solid #f90;border-radius:20px;padding:3px 10px;font-size:11px;color:#f90;display:flex;align-items:center;gap:5px;}
-.pill button{background:none;border:none;color:#f90;cursor:pointer;font-size:13px;line-height:1;}
+    #game2 {
+      background: #0d0d1a;
+    }
 
-/* Agent result */
-.g2-result{display:none;}
-.g2-result.show{display:block;}
-.g2-res-hdr{text-align:center;margin-bottom:16px;}
-.g2-res-hdr h2{font-size:20px;font-weight:900;color:#f90;}
-.g2-res-hdr p{font-size:12px;color:#aaa;margin-top:4px;}
-.agent-cards-col{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
-.agent-card{background:#14142a;border:2px solid #2a2a4a;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s;}
-.agent-card:hover{border-color:#f90;}
-.agent-avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;border:3px solid #f90;display:flex;align-items:center;justify-content:center;font-size:26px;background:#2a1f0a;}
-.agent-name{font-size:15px;font-weight:800;color:#fff;margin-bottom:2px;}
-.agent-ttl{font-size:10px;color:#f90;font-weight:700;letter-spacing:1px;margin-bottom:6px;}
-.agent-quote{font-size:11px;color:#bbb;line-height:1.5;font-style:italic;margin-bottom:8px;}
-.agent-shared-vals{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px;}
-.aval-tag{background:#2a1f0a;border:1px solid #f90;border-radius:12px;padding:2px 7px;font-size:9px;color:#f90;}
-.watch-vid-btn{display:inline-flex;align-items:center;gap:6px;background:#f90;color:#0d0d1a;border:none;border-radius:8px;padding:6px 13px;font-size:11px;font-weight:800;cursor:pointer;text-transform:uppercase;}
-.watch-vid-btn:hover{background:#ffb020;}
+    .g2-wrap {
+      max-width: 560px;
+      width: 100%;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
-/* Modal */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;align-items:center;justify-content:center;}
-.modal-overlay.show{display:flex;}
-.modal-box{background:#14142a;border:2px solid #f90;border-radius:16px;padding:24px;max-width:380px;width:90%;text-align:center;position:relative;}
-.modal-close{position:absolute;top:10px;right:12px;background:none;border:none;color:#666;font-size:18px;cursor:pointer;}
-.modal-close:hover{color:#f90;}
-.modal-agent-nm{font-size:17px;font-weight:800;color:#f90;margin-bottom:10px;}
-.vid-placeholder{background:#0a0a1a;border-radius:10px;padding:36px 20px;margin:10px 0;border:1px solid #333;display:flex;flex-direction:column;align-items:center;gap:10px;}
-.play-circle{width:56px;height:56px;border-radius:50%;background:#f90;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-.play-circle:hover{background:#ffb020;}
-.vid-ttl{font-size:12px;color:#aaa;}
-.modal-qtext{font-size:11px;color:#888;font-style:italic;margin-bottom:10px;}
-.modal-cta{width:100%;background:#f90;color:#0d0d1a;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:800;cursor:pointer;text-transform:uppercase;}
+    .g2-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
 
-/* ════════════════════════════════
+    .g2-title .main {
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .g2-title .main span {
+      color: #f90;
+    }
+
+    .g2-title .sub {
+      font-size: 10px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .step-lbl {
+      font-size: 10px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: #bbb;
+      margin-bottom: 12px;
+    }
+
+    .sel-count {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .sel-count span {
+      color: #f90;
+      font-weight: 700;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .val-btn {
+      background: #1a1a2a;
+      border: 2px solid #333;
+      border-radius: 10px;
+      padding: 9px 3px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .1s, border-color .2s, background .2s;
+    }
+
+    .val-btn:hover {
+      border-color: #f90;
+      transform: scale(1.05);
+    }
+
+    .val-btn.selected {
+      background: #2a1f0a;
+      border-color: #f90;
+    }
+
+    .val-btn.vdisabled:not(.selected) {
+      opacity: .35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .val-icon {
+      font-size: 18px;
+      margin-bottom: 3px;
+    }
+
+    .val-name {
+      font-size: 9px;
+      font-weight: 700;
+      color: #ccc;
+    }
+
+    .val-btn.selected .val-name {
+      color: #f90;
+    }
+
+    .top5-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      min-height: 28px;
+    }
+
+    .pill {
+      background: #2a1f0a;
+      border: 1px solid #f90;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: #f90;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill button {
+      background: none;
+      border: none;
+      color: #f90;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    /* Agent result */
+    .g2-result {
+      display: none;
+    }
+
+    .g2-result.show {
+      display: block;
+    }
+
+    .g2-res-hdr {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .g2-res-hdr h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: #f90;
+    }
+
+    .g2-res-hdr p {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    .agent-cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .agent-card {
+      background: #14142a;
+      border: 2px solid #2a2a4a;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color .2s;
+    }
+
+    .agent-card:hover {
+      border-color: #f90;
+    }
+
+    .agent-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 3px solid #f90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: #2a1f0a;
+    }
+
+    .agent-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .agent-ttl {
+      font-size: 10px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .agent-quote {
+      font-size: 11px;
+      color: #bbb;
+      line-height: 1.5;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .agent-shared-vals {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .aval-tag {
+      background: #2a1f0a;
+      border: 1px solid #f90;
+      border-radius: 12px;
+      padding: 2px 7px;
+      font-size: 9px;
+      color: #f90;
+    }
+
+    .watch-vid-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f90;
+      color: #0d0d1a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .watch-vid-btn:hover {
+      background: #ffb020;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .88);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #14142a;
+      border: 2px solid #f90;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #f90;
+    }
+
+    .modal-agent-nm {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f90;
+      margin-bottom: 10px;
+    }
+
+    .vid-placeholder {
+      background: #0a0a1a;
+      border-radius: 10px;
+      padding: 36px 20px;
+      margin: 10px 0;
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #f90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .play-circle:hover {
+      background: #ffb020;
+    }
+
+    .vid-ttl {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .modal-qtext {
+      font-size: 11px;
+      color: #888;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .modal-cta {
+      width: 100%;
+      background: #f90;
+      color: #0d0d1a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════
    GAME 3 — FIND YOUR FUTURE YOU
    ════════════════════════════════ */
-#game3{background:#0a0a14;}
-.g3-wrap{max-width:520px;width:100%;padding:16px;flex:1;display:flex;flex-direction:column;}
-.g3-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
-.g3-title .main{font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:1px;}
-.g3-title .main span{color:#f90;}
-.g3-title .sub{font-size:10px;color:#aaa;margin-top:2px;}
-.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
-.q-tag{font-size:10px;color:#f90;font-weight:700;letter-spacing:1px;}
-.q-timer-pill{background:#1a1a2a;border-radius:20px;padding:4px 13px;font-size:12px;font-weight:800;color:#fff;display:flex;align-items:center;gap:5px;}
-.q-timer-pill.urgent{color:#f33;}
-.prog-bar{height:3px;background:#222;border-radius:2px;margin-bottom:14px;}
-.prog-fill{height:100%;background:#f90;border-radius:2px;transition:width .3s;}
-.q-text{font-size:17px;font-weight:800;color:#fff;margin-bottom:18px;line-height:1.4;}
-.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px;}
-.opt-btn{background:#1a1a2a;border:2px solid #2a2a3a;border-radius:12px;padding:13px 11px;cursor:pointer;display:flex;align-items:flex-start;gap:9px;transition:transform .1s,border-color .2s,background .2s;text-align:left;}
-.opt-btn:hover{border-color:#f90;transform:scale(1.02);}
-.opt-btn.selected{background:#2a1f0a;border-color:#f90;}
-.opt-em{font-size:22px;flex-shrink:0;padding-top:2px;}
-.opt-lbl{font-size:10px;font-weight:700;color:#f90;margin-bottom:1px;}
-.opt-txt{font-size:11px;color:#ccc;line-height:1.35;}
-.hint-txt{font-size:11px;color:#555;text-align:center;margin-bottom:10px;font-style:italic;}
-.g3-next-btn{width:100%;background:#f90;color:#0a0a14;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px;}
-.g3-next-btn:hover{background:#ffb020;}
-.g3-next-btn:disabled{background:#2a2a2a;color:#555;cursor:not-allowed;}
+    #game3 {
+      background: #0a0a14;
+    }
 
-/* Result card */
-.g3-result{display:none;}
-.g3-result.show{display:block;}
-.share-card{border-radius:20px;padding:26px 18px 20px;margin-bottom:14px;text-align:center;position:relative;overflow:hidden;}
-.sc-inner{position:relative;z-index:1;}
-.sc-you-are{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);margin-bottom:4px;}
-.sc-name{font-size:26px;font-weight:900;text-transform:uppercase;margin-bottom:3px;}
-.sc-tagline{font-size:12px;opacity:.75;margin-bottom:14px;}
-.sc-char{display:block;margin:0 auto 14px;}
-.sc-desc{font-size:12px;line-height:1.6;opacity:.82;margin-bottom:12px;max-width:300px;margin-left:auto;margin-right:auto;}
-.sc-strengths{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px;}
-.sc-s-tag{border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;}
-.sc-watermark{margin-top:10px;font-size:9px;color:rgba(255,255,255,.3);letter-spacing:2px;}
-.share-btns{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
-.share-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:7px 14px;font-size:11px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .2s;}
-.share-btn:hover{background:rgba(255,255,255,.2);}
-.paths-ttl{font-size:10px;color:#f90;font-weight:700;letter-spacing:1px;margin-bottom:9px;}
-.path-item{display:flex;align-items:center;justify-content:space-between;background:#1a1208;border-radius:8px;padding:9px 13px;margin-bottom:6px;border:1px solid #2a2a2a;cursor:pointer;}
-.path-item:hover{border-color:#f90;}
-.path-nm{font-size:12px;font-weight:700;color:#fff;}
-.path-arr{color:#f90;font-size:15px;}
-.result-btns{display:flex;gap:8px;margin-top:10px;}
-.result-btns button{flex:1;padding:10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;}
-.rb-ol{background:transparent;border:2px solid #f90;color:#f90;}
-.rb-ol:hover{background:#2a1208;}
-.rb-fill{background:#f90;color:#0a0a14;border:none;}
-.rb-fill:hover{background:#ffb020;}
-</style>
+    .g3-wrap {
+      max-width: 520px;
+      width: 100%;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .g3-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .g3-title .main {
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .g3-title .main span {
+      color: #f90;
+    }
+
+    .g3-title .sub {
+      font-size: 10px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .q-tag {
+      font-size: 10px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .q-timer-pill {
+      background: #1a1a2a;
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-timer-pill.urgent {
+      color: #f33;
+    }
+
+    .prog-bar {
+      height: 3px;
+      background: #222;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: #f90;
+      border-radius: 2px;
+      transition: width .3s;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      background: #1a1a2a;
+      border: 2px solid #2a2a3a;
+      border-radius: 12px;
+      padding: 13px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: transform .1s, border-color .2s, background .2s;
+      text-align: left;
+    }
+
+    .opt-btn:hover {
+      border-color: #f90;
+      transform: scale(1.02);
+    }
+
+    .opt-btn.selected {
+      background: #2a1f0a;
+      border-color: #f90;
+    }
+
+    .opt-em {
+      font-size: 22px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .opt-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: #f90;
+      margin-bottom: 1px;
+    }
+
+    .opt-txt {
+      font-size: 11px;
+      color: #ccc;
+      line-height: 1.35;
+    }
+
+    .hint-txt {
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .g3-next-btn {
+      width: 100%;
+      background: #f90;
+      color: #0a0a14;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .g3-next-btn:hover {
+      background: #ffb020;
+    }
+
+    .g3-next-btn:disabled {
+      background: #2a2a2a;
+      color: #555;
+      cursor: not-allowed;
+    }
+
+    /* Result card */
+    .g3-result {
+      display: none;
+    }
+
+    .g3-result.show {
+      display: block;
+    }
+
+    .share-card {
+      border-radius: 20px;
+      padding: 26px 18px 20px;
+      margin-bottom: 14px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sc-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sc-you-are {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, .55);
+      margin-bottom: 4px;
+    }
+
+    .sc-name {
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .sc-tagline {
+      font-size: 12px;
+      opacity: .75;
+      margin-bottom: 14px;
+    }
+
+    .sc-char {
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .sc-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      opacity: .82;
+      margin-bottom: 12px;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .sc-strengths {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .sc-s-tag {
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+    }
+
+    .sc-watermark {
+      margin-top: 10px;
+      font-size: 9px;
+      color: rgba(255, 255, 255, .3);
+      letter-spacing: 2px;
+    }
+
+    .share-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 11px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background .2s;
+    }
+
+    .share-btn:hover {
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .paths-ttl {
+      font-size: 10px;
+      color: #f90;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 9px;
+    }
+
+    .path-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1a1208;
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 6px;
+      border: 1px solid #2a2a2a;
+      cursor: pointer;
+    }
+
+    .path-item:hover {
+      border-color: #f90;
+    }
+
+    .path-nm {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .path-arr {
+      color: #f90;
+      font-size: 15px;
+    }
+
+    .result-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .result-btns button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .rb-ol {
+      background: transparent;
+      border: 2px solid #f90;
+      color: #f90;
+    }
+
+    .rb-ol:hover {
+      background: #2a1208;
+    }
+
+    .rb-fill {
+      background: #f90;
+      color: #0a0a14;
+      border: none;
+    }
+
+    .rb-fill:hover {
+      background: #ffb020;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ══════════ HOME ══════════ -->
-<div id="home" class="screen active">
-  <div class="home-inner">
-    <div class="home-logo-big">
-      <div class="fm">FUTURE ME</div>
-      <div class="fw">FWD</div>
-      <div class="gb">Grab your future</div>
+  <!-- ══════════ HOME ══════════ -->
+  <div id="home" class="screen active">
+    <div class="home-inner">
+      <div class="home-logo-big">
+        <div class="fm">FUTURE ME</div>
+        <div class="fw">FWD</div>
+        <div class="gb">Grab your future</div>
+      </div>
+      <div class="home-tag">GRAB YOUR <span>FUTURE</span><br>starts here.</div>
+      <div class="home-sub">3 Games · Discover the agent life · Find your identity</div>
+      <div class="game-cards">
+        <div class="game-card" onclick="startGame(1)">
+          <div class="zone-tag">MINI GAME 1 · PERSPECTIVE</div>
+          <div class="gi">⚡</div>
+          <h3>Myth or Truth</h3>
+          <p>Drag cards into the right box — Myth or Truth — about the life of an insurance agent.</p>
+          <button class="play-btn">Play Now →</button>
+        </div>
+        <div class="game-card" onclick="startGame(2)">
+          <div class="zone-tag">MINI GAME 2 · VALUES</div>
+          <div class="gi">🎯</div>
+          <h3>Grab Your Success</h3>
+          <p>Pick 5 values and meet real FWD agents who share your drive and story.</p>
+          <button class="play-btn">Play Now →</button>
+        </div>
+        <div class="game-card" onclick="startGame(3)">
+          <div class="zone-tag">MINI GAME 3 · PERSONALITY</div>
+          <div class="gi">🔮</div>
+          <h3>Find Your Future You</h3>
+          <p>Answer 10 questions and reveal your Future Identity character.</p>
+          <button class="play-btn">Play Now →</button>
+        </div>
+      </div>
+      <div class="footer-tag">Grab your · <span>future</span></div>
     </div>
-    <div class="home-tag">GRAB YOUR <span>FUTURE</span><br>starts here.</div>
-    <div class="home-sub">3 games · Discover the agent life · Find your identity</div>
-    <div class="game-cards">
-      <div class="game-card" onclick="startGame(1)">
-        <div class="zone-tag">MINI GAME 1 · PERSPECTIVE</div>
-        <div class="gi">⚡</div>
-        <h3>Myth or Truth</h3>
-        <p>Drag cards into the right box — Myth or Truth — about the life of an insurance agent.</p>
-        <button class="play-btn">Play Now →</button>
-      </div>
-      <div class="game-card" onclick="startGame(2)">
-        <div class="zone-tag">MINI GAME 2 · VALUES</div>
-        <div class="gi">🎯</div>
-        <h3>Grab Your Success</h3>
-        <p>Pick 5 values and meet real FWD agents who share your drive and story.</p>
-        <button class="play-btn">Play Now →</button>
-      </div>
-      <div class="game-card" onclick="startGame(3)">
-        <div class="zone-tag">MINI GAME 3 · PERSONALITY</div>
-        <div class="gi">🔮</div>
-        <h3>Find Your Future You</h3>
-        <p>Answer 10 questions and reveal your Future Identity character.</p>
-        <button class="play-btn">Play Now →</button>
-      </div>
-    </div>
-    <div class="footer-tag">Grab your · <span>future</span></div>
   </div>
-</div>
 
-<!-- ══════════ GAME 1 ══════════ -->
-<div id="game1" class="screen">
-  <div class="g1-wrap">
-    <button class="back-btn" onclick="goHome()">← Back</button>
-    <div class="g1-hdr">
-      <div class="fwd-logo"><div class="future-me">FUTURE ME</div><div class="fwd">FWD</div><div class="grab">Grab your future</div></div>
-      <div class="g1-title" style="text-align:center;">
-        <div class="main"><span>MYTH</span> or TRUTH</div>
-        <div class="sub">Drag the card into the correct box!</div>
+  <!-- ══════════ GAME 1 ══════════ -->
+  <div id="game1" class="screen">
+    <div class="g1-wrap">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="g1-hdr">
+        <div class="fwd-logo">
+          <div class="future-me">FUTURE ME</div>
+          <div class="fwd">FWD</div>
+          <div class="grab">Grab your future</div>
+        </div>
+        <div class="g1-title" style="text-align:center;">
+          <div class="main"><span>MYTH</span> or TRUTH</div>
+          <div class="sub">Drag the card into the correct box!</div>
+        </div>
+        <div class="game-badge">
+          <div class="lbl">ROUND</div>
+          <div class="val" id="g1-round">1/6</div>
+        </div>
       </div>
-      <div class="game-badge"><div class="lbl">ROUND</div><div class="val" id="g1-round">1/6</div></div>
-    </div>
 
-    <div id="g1-game-area">
-      <!-- Drag container: card floats above, drop zones below -->
-      <div class="g1-drag-container" id="g1-drag-container">
-        <!-- Card placeholder space -->
-        <div style="height:120px;"></div>
-        <!-- Drop zones -->
-        <div class="drop-row">
-          <div class="drop-zone myth-zone" id="dz-myth">
-            <div class="dz-icon">✕</div>
-            <div class="dz-label">MYTH</div>
-            <div class="dz-sub">Not True</div>
-            <div class="dz-feedback" id="fb-myth"></div>
+      <div id="g1-game-area">
+        <!-- Drag container: card floats above, drop zones below -->
+        <div class="g1-drag-container" id="g1-drag-container">
+          <!-- Card placeholder space -->
+          <div style="height:120px;"></div>
+          <!-- Drop zones -->
+          <div class="drop-row">
+            <div class="drop-zone myth-zone" id="dz-myth">
+              <div class="dz-icon">✕</div>
+              <div class="dz-label">MYTH</div>
+              <div class="dz-sub">Not True</div>
+              <div class="dz-feedback" id="fb-myth"></div>
+            </div>
+            <div class="drop-zone truth-zone" id="dz-truth">
+              <div class="dz-icon">✓</div>
+              <div class="dz-label">TRUTH</div>
+              <div class="dz-sub">True</div>
+              <div class="dz-feedback" id="fb-truth"></div>
+            </div>
           </div>
-          <div class="drop-zone truth-zone" id="dz-truth">
-            <div class="dz-icon">✓</div>
-            <div class="dz-label">TRUTH</div>
-            <div class="dz-sub">True</div>
-            <div class="dz-feedback" id="fb-truth"></div>
+        </div>
+
+        <div class="g1-hint" style="margin-top:10px;">← Drag the card left for <span>MYTH</span> · right for
+          <span>TRUTH</span> →</div>
+        <button class="next-btn" id="g1-next" onclick="g1Next()">Next Round →</button>
+        <div class="timer-row">
+          <div class="timer-pill" id="g1-tp">⏱ <span id="g1-timer">00:25</span></div>
+        </div>
+        <div class="g1-bottom">
+          <div class="stars-box">
+            <div class="stars-lbl">SCORE</div>
+            <div class="star-row" id="g1-stars"><span class="star">★</span><span class="star">★</span><span
+                class="star">★</span></div>
+          </div>
+          <div class="story-card">
+            <div style="font-size:22px;">😊</div>
+            <div>
+              <div class="story-tag">FUTURE ME STORY</div>
+              <div class="story-q" id="g1-story">Loading...</div>
+              <div class="story-name" id="g1-sname"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="g1-hint" style="margin-top:10px;">← Drag the card left for <span>MYTH</span> · right for <span>TRUTH</span> →</div>
-      <button class="next-btn" id="g1-next" onclick="g1Next()">Next Round →</button>
-      <div class="timer-row"><div class="timer-pill" id="g1-tp">⏱ <span id="g1-timer">00:25</span></div></div>
-      <div class="g1-bottom">
-        <div class="stars-box"><div class="stars-lbl">SCORE</div><div class="star-row" id="g1-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
-        <div class="story-card">
-          <div style="font-size:22px;">😊</div>
-          <div><div class="story-tag">FUTURE ME STORY</div><div class="story-q" id="g1-story">Loading...</div><div class="story-name" id="g1-sname"></div></div>
+      <div class="gameover-panel" id="g1-over">
+        <div class="go-title">Game 1 Complete!</div>
+        <div class="go-score" id="g1-final">0/6</div>
+        <div class="go-msg" id="g1-gmsg"></div>
+        <div class="go-btns">
+          <button class="go-btn ol" onclick="g1Restart()">Play Again</button>
+          <button class="go-btn" onclick="startGame(2)">Next Game →</button>
+          <button class="go-btn ol" onclick="goHome()">Home</button>
         </div>
       </div>
+      <div class="footer-tag">Grab your · <span>future</span></div>
     </div>
+  </div>
 
-    <div class="gameover-panel" id="g1-over">
-      <div class="go-title">Zone 1 Complete!</div>
-      <div class="go-score" id="g1-final">0/6</div>
-      <div class="go-msg" id="g1-gmsg"></div>
-      <div class="go-btns">
-        <button class="go-btn ol" onclick="g1Restart()">Play Again</button>
-        <button class="go-btn" onclick="startGame(2)">Next Zone →</button>
-        <button class="go-btn ol" onclick="goHome()">Home</button>
+  <!-- Floating card lives inside #g1-drag-container (injected by JS) -->
+
+  <!-- ══════════ GAME 2 ══════════ -->
+  <div id="game2" class="screen">
+    <div class="g2-wrap">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="g2-hdr">
+        <div class="fwd-logo">
+          <div class="future-me">FUTURE ME</div>
+          <div class="fwd">FWD</div>
+          <div class="grab">Grab your future</div>
+        </div>
+        <div class="g2-title">
+          <div class="main">GRAB YOUR <span>SUCCESS</span></div>
+          <div class="sub">Pick 5 values · meet agents who share your path.</div>
+        </div>
+        <div class="game-badge">
+          <div class="lbl">GAME</div>
+          <div class="val">2</div>
+        </div>
       </div>
-    </div>
-    <div class="footer-tag">Grab your · <span>future</span></div>
-  </div>
-</div>
-
-<!-- Floating card lives inside #g1-drag-container (injected by JS) -->
-
-<!-- ══════════ GAME 2 ══════════ -->
-<div id="game2" class="screen">
-  <div class="g2-wrap">
-    <button class="back-btn" onclick="goHome()">← Back</button>
-    <div class="g2-hdr">
-      <div class="fwd-logo"><div class="future-me">FUTURE ME</div><div class="fwd">FWD</div><div class="grab">Grab your future</div></div>
-      <div class="g2-title"><div class="main">GRAB YOUR <span>SUCCESS</span></div><div class="sub">Pick 5 values · meet agents who share your path.</div></div>
-      <div class="game-badge"><div class="lbl">ZONE</div><div class="val">2</div></div>
-    </div>
-    <div id="g2-quiz">
-      <div class="step-lbl">STEP 1</div>
-      <div class="step-desc">Choose the 5 values that define you.</div>
-      <div class="sel-count">Selected: <span id="g2-count">0</span> / 5</div>
-      <div class="values-grid" id="g2-grid"></div>
-      <div class="step-lbl">STEP 2 — Your Top 5</div>
-      <div class="top5-pills" id="g2-pills"></div>
-      <button class="primary-btn" id="g2-submit" onclick="g2Submit()" disabled>Meet My Agents →</button>
-    </div>
-    <div class="g2-result" id="g2-result">
-      <div class="g2-res-hdr"><h2>AGENTS LIKE YOU 🔥</h2><p id="g2-match-line">These FWD agents share your values — watch their stories.</p></div>
-      <div class="agent-cards-col" id="g2-cards"></div>
-      <button class="outline-btn" style="width:100%;margin-bottom:10px;" onclick="g2Restart()">↺ Start Over</button>
-      <button class="primary-btn" onclick="startGame(3)">Next Zone →</button>
-    </div>
-    <div class="footer-tag">Grab your · <span>future</span></div>
-  </div>
-</div>
-
-<!-- Video Modal -->
-<div class="modal-overlay" id="vid-modal">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-agent-nm" id="m-agent-name">Agent</div>
-    <div class="vid-placeholder">
-      <div class="play-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0d0d1a"><polygon points="5,3 19,12 5,21"/></svg></div>
-      <div class="vid-ttl" id="m-vid-title">Watch story</div>
-    </div>
-    <div class="modal-qtext">"<span id="m-quote"></span>"</div>
-    <button class="modal-cta" onclick="closeModal()">Grab Your Future →</button>
-  </div>
-</div>
-
-<!-- ══════════ GAME 3 ══════════ -->
-<div id="game3" class="screen">
-  <div class="g3-wrap">
-    <button class="back-btn" onclick="goHome()">← Back</button>
-    <div class="g3-hdr">
-      <div class="fwd-logo"><div class="future-me">FUTURE ME</div><div class="fwd">FWD</div><div class="grab">Grab your future</div></div>
-      <div class="g3-title"><div class="main">FIND YOUR <span>FUTURE YOU</span></div><div class="sub">Answer honestly. Discover the future that fits you best.</div></div>
-      <div class="game-badge"><div class="lbl">ZONE</div><div class="val">3</div></div>
-    </div>
-    <div id="g3-quiz">
-      <div class="q-meta">
-        <div class="q-tag" id="g3-qtag">QUESTION 1 / 10</div>
-        <div class="q-timer-pill" id="g3-tp">⏱ <span id="g3-timer">01:15</span></div>
+      <div id="g2-quiz">
+        <div class="step-lbl">STEP 1</div>
+        <div class="step-desc">Choose the 5 values that define you.</div>
+        <div class="sel-count">Selected: <span id="g2-count">0</span> / 5</div>
+        <div class="values-grid" id="g2-grid"></div>
+        <div class="step-lbl">STEP 2 — Your Top 5</div>
+        <div class="top5-pills" id="g2-pills"></div>
+        <button class="primary-btn" id="g2-submit" onclick="g2Submit()" disabled>Meet My Agents →</button>
       </div>
-      <div class="prog-bar"><div class="prog-fill" id="g3-prog" style="width:10%"></div></div>
-      <div class="q-text" id="g3-qtext"></div>
-      <div class="opts-grid" id="g3-opts"></div>
-      <div class="hint-txt">There are no right or wrong answers. Just be you! ✨</div>
-      <button class="g3-next-btn" id="g3-next" onclick="g3Next()" disabled>NEXT →</button>
+      <div class="g2-result" id="g2-result">
+        <div class="g2-res-hdr">
+          <h2>AGENTS LIKE YOU 🔥</h2>
+          <p id="g2-match-line">These FWD agents share your values — watch their stories.</p>
+        </div>
+        <div class="agent-cards-col" id="g2-cards"></div>
+        <button class="outline-btn" style="width:100%;margin-bottom:10px;" onclick="g2Restart()">↺ Start Over</button>
+        <button class="primary-btn" onclick="startGame(3)">Next Game →</button>
+      </div>
+      <div class="footer-tag">Grab your · <span>future</span></div>
     </div>
-    <div class="g3-result" id="g3-result"></div>
-    <div class="footer-tag">Grab your · <span>future</span></div>
   </div>
-</div>
 
-<script>
-// ═══════════════════ NAV ═══════════════════
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
-function goHome(){showScreen('home');}
-function startGame(n){
-  if(n===1){g1Init();showScreen('game1');}
-  else if(n===2){g2Init();showScreen('game2');}
-  else{g3Init();showScreen('game3');}
-}
+  <!-- Video Modal -->
+  <div class="modal-overlay" id="vid-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-agent-nm" id="m-agent-name">Agent</div>
+      <div class="vid-placeholder">
+        <div class="play-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0d0d1a">
+            <polygon points="5,3 19,12 5,21" />
+          </svg></div>
+        <div class="vid-ttl" id="m-vid-title">Watch story</div>
+      </div>
+      <div class="modal-qtext">"<span id="m-quote"></span>"</div>
+      <button class="modal-cta" onclick="closeModal()">Grab Your Future →</button>
+    </div>
+  </div>
 
-// ═══════════════════════════════════════════
-// GAME 1 — DRAG INTO BOX
-// ═══════════════════════════════════════════
-const G1Q=[
-  {t:"Insurance agents only sell insurance.",a:"myth",exp:"Agents advise on full financial planning for life!",s:'"Now I build life plans, not just sell policies."',n:"– Tim, MDRT"},
-  {t:"Income as an insurance agent is limited.",a:"myth",exp:"Top agents can earn far more than a corporate salary.",s:'"Year 5, I doubled my old corporate salary."',n:"– Mark, MDRT"},
-  {t:"You need to be extroverted to succeed.",a:"myth",exp:"Many top agents are great listeners — not loud talkers.",s:'"I\'m quiet by nature. Clients trust me for it."',n:"– Kanya, Agent"},
-  {t:"Insurance agents can set their own working hours.",a:"truth",exp:"Flexible schedule is one of the biggest perks!",s:'"I pick up my kids every day. No boss says no."',n:"– Nong, Top Agent"},
-  {t:"You can build your own business as an agent.",a:"truth",exp:"Agents grow their own client base and team over time.",s:'"I lead a team of 12 now. It\'s my own business."',n:"– Arm, Agency Leader"},
-  {t:"Anyone can become a successful insurance agent.",a:"truth",exp:"With the right training and mindset, anyone can thrive.",s:'"I was a teacher before. Best career switch ever."',n:"– Ploy, 5-yr Agent"},
-];
-let g1Cur=0,g1Score=0,g1TVal=25,g1Int=null,g1Done=false;
+  <!-- ══════════ GAME 3 ══════════ -->
+  <div id="game3" class="screen">
+    <div class="g3-wrap">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="g3-hdr">
+        <div class="fwd-logo">
+          <div class="future-me">FUTURE ME</div>
+          <div class="fwd">FWD</div>
+          <div class="grab">Grab your future</div>
+        </div>
+        <div class="g3-title">
+          <div class="main">FIND YOUR <span>FUTURE YOU</span></div>
+          <div class="sub">Answer honestly. Discover the future that fits you best.</div>
+        </div>
+        <div class="game-badge">
+          <div class="lbl">GAME</div>
+          <div class="val">3</div>
+        </div>
+      </div>
+      <div id="g3-quiz">
+        <div class="q-meta">
+          <div class="q-tag" id="g3-qtag">QUESTION 1 / 10</div>
+          <div class="q-timer-pill" id="g3-tp">⏱ <span id="g3-timer">01:15</span></div>
+        </div>
+        <div class="prog-bar">
+          <div class="prog-fill" id="g3-prog" style="width:10%"></div>
+        </div>
+        <div class="q-text" id="g3-qtext"></div>
+        <div class="opts-grid" id="g3-opts"></div>
+        <div class="hint-txt">There are no right or wrong answers. Just be you! ✨</div>
+        <button class="g3-next-btn" id="g3-next" onclick="g3Next()" disabled>NEXT →</button>
+      </div>
+      <div class="g3-result" id="g3-result"></div>
+      <div class="footer-tag">Grab your · <span>future</span></div>
+    </div>
+  </div>
 
-function g1GetCard(){return document.getElementById('g1-card');}
-
-function g1Init(){
-  g1Cur=0;g1Score=0;
-  document.getElementById('g1-over').classList.remove('show');
-  document.getElementById('g1-game-area').style.display='block';
-  document.getElementById('g1-next').classList.remove('show');
-  // Create card inside container if not already there
-  const container=document.getElementById('g1-drag-container');
-  if(!document.getElementById('g1-card')){
-    const card=document.createElement('div');
-    card.className='g1-floating-card';
-    card.id='g1-card';
-    card.innerHTML='<div class="qq open">\u201c</div><div class="g1-q-text" id="g1-qtext"></div><div class="qq close">\u201d</div>';
-    container.appendChild(card);
-  }
-  g1Load();
-}
-
-function g1Load(){
-  const q=G1Q[g1Cur];g1Done=false;
-  document.getElementById('g1-qtext').textContent=q.t;
-  document.getElementById('g1-round').textContent=(g1Cur+1)+'/'+G1Q.length;
-  document.getElementById('g1-story').textContent=q.s;
-  document.getElementById('g1-sname').textContent=q.n;
-  document.getElementById('g1-next').classList.remove('show');
-  ['dz-myth','dz-truth'].forEach(id=>{
-    document.getElementById(id).classList.remove('dz-hover','dz-correct','dz-wrong');
-  });
-  ['fb-myth','fb-truth'].forEach(id=>{
-    const fb=document.getElementById(id);fb.className='dz-feedback';fb.innerHTML='';
-  });
-  const card=g1GetCard();
-  card.style.display='block';card.style.opacity='1';
-  card.classList.remove('dragging','snap-anim');
-  card.style.transform='rotate(0deg)';
-  // Centre card horizontally in the placeholder space (top 120px of container)
-  // Use left/top relative to container
-  card.style.position='absolute';
-  setTimeout(()=>{
-    const cw=card.offsetWidth||220;
-    const containerW=document.getElementById('g1-drag-container').offsetWidth||400;
-    card.style.left=((containerW-cw)/2)+'px';
-    card.style.top='4px';
-  },20);
-  g1UpdateStars();
-  g1StartTimer();
-}
-
-function g1StartTimer(){
-  clearInterval(g1Int);g1TVal=25;
-  g1UpdTimer();
-  g1Int=setInterval(()=>{g1TVal--;g1UpdTimer();if(g1TVal<=0){clearInterval(g1Int);if(!g1Done)g1TimeOut();}},1000);
-}
-function g1UpdTimer(){
-  const s=String(g1TVal).padStart(2,'0');
-  document.getElementById('g1-timer').textContent='00:'+s;
-  document.getElementById('g1-tp').className='timer-pill'+(g1TVal<=5?' urgent':'');
-}
-function g1Resolve(choice){
-  if(g1Done)return;g1Done=true;clearInterval(g1Int);
-  const q=G1Q[g1Cur];const ok=choice===q.a;
-  if(ok)g1Score++;g1UpdateStars();
-  const fbId='fb-'+choice;
-  const dzId='dz-'+choice;
-  const fb=document.getElementById(fbId);
-  fb.className='dz-feedback show '+(ok?'correct':'wrong');
-  fb.innerHTML=(ok?'✓ CORRECT!':'✕ WRONG!')+'<div class="dz-feedback-sub">'+q.exp+'</div>';
-  document.getElementById(dzId).classList.add(ok?'dz-correct':'dz-wrong');
-  // hide card
-  const card=g1GetCard();
-  if(card){card.style.opacity='0';setTimeout(()=>{card.style.display='none';card.style.opacity='1';},300);}
-  document.getElementById('g1-next').classList.add('show');
-}
-function g1TimeOut(){
-  g1Done=true;
-  const fb=document.getElementById('fb-myth');
-  fb.className='dz-feedback show wrong';
-  fb.innerHTML='⏱ TIME UP!<div class="dz-feedback-sub">Answer: '+G1Q[g1Cur].a.toUpperCase()+'</div>';
-  const tc=g1GetCard();if(tc)tc.style.display='none';
-  document.getElementById('g1-next').classList.add('show');
-}
-function g1Next(){
-  g1Cur++;
-  if(g1Cur>=G1Q.length){g1ShowOver();}else{g1Load();}
-}
-function g1UpdateStars(){
-  const stars=document.querySelectorAll('#g1-stars .star');
-  const lit=Math.round((g1Score/G1Q.length)*3);
-  stars.forEach((s,i)=>s.classList.toggle('lit',i<lit));
-}
-function g1ShowOver(){
-  const c=g1GetCard();if(c)c.style.display='none';
-  document.getElementById('g1-game-area').style.display='none';
-  const go=document.getElementById('g1-over');go.classList.add('show');
-  document.getElementById('g1-final').textContent=g1Score+'/'+G1Q.length;
-  const msgs=['Keep exploring!','Good effort!','Well done!','Outstanding!'];
-  document.getElementById('g1-gmsg').textContent=msgs[Math.min(Math.floor((g1Score/G1Q.length)*4),3)];
-}
-function g1Restart(){
-  document.getElementById('g1-over').classList.remove('show');
-  document.getElementById('g1-game-area').style.display='block';
-  g1Init();
-}
-
-// ── DRAG LOGIC (container-relative) ──
-(function(){
-  let active=false,startCx=0,startCy=0,origLeft=0,origTop=0;
-  function card(){return document.getElementById('g1-card');}
-  function con(){return document.getElementById('g1-drag-container');}
-  function mythZone(){return document.getElementById('dz-myth');}
-  function truthZone(){return document.getElementById('dz-truth');}
-
-  function isOver(zoneEl,clientX,clientY){
-    const r=zoneEl.getBoundingClientRect();
-    return clientX>=r.left&&clientX<=r.right&&clientY>=r.top&&clientY<=r.bottom;
-  }
-
-  function startDrag(clientX,clientY){
-    const c=card();
-    if(!c||c.style.display==='none'||g1Done)return false;
-    active=true;
-    startCx=clientX;startCy=clientY;
-    // origLeft/Top are current CSS left/top (container-relative px)
-    origLeft=parseFloat(c.style.left)||0;
-    origTop=parseFloat(c.style.top)||0;
-    c.classList.add('dragging');
-    return true;
-  }
-  function moveDrag(clientX,clientY){
-    if(!active)return;
-    const c=card();
-    const dx=clientX-startCx, dy=clientY-startCy;
-    c.style.left=(origLeft+dx)+'px';
-    c.style.top=(origTop+dy)+'px';
-    const rot=Math.max(-20,Math.min(20,dx*0.1));
-    c.style.transform='rotate('+rot+'deg)';
-    mythZone().classList.toggle('dz-hover',isOver(mythZone(),clientX,clientY));
-    truthZone().classList.toggle('dz-hover',isOver(truthZone(),clientX,clientY));
-  }
-  function endDrag(clientX,clientY){
-    if(!active)return;active=false;
-    const c=card();
-    c.classList.remove('dragging');
-    mythZone().classList.remove('dz-hover');
-    truthZone().classList.remove('dz-hover');
-    if(isOver(mythZone(),clientX,clientY)){
-      g1Resolve('myth');
-    } else if(isOver(truthZone(),clientX,clientY)){
-      g1Resolve('truth');
-    } else {
-      // snap back to original centre position
-      c.classList.add('snap-anim');
-      const cw=c.offsetWidth||220;
-      const containerW=con().offsetWidth||400;
-      c.style.left=((containerW-cw)/2)+'px';
-      c.style.top='4px';
-      c.style.transform='rotate(0deg)';
-      setTimeout(()=>c.classList.remove('snap-anim'),240);
+  <script>
+    // ═══════════════════ NAV ═══════════════════
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
     }
-  }
+    function goHome() { showScreen('home'); }
+    function startGame(n) {
+      if (n === 1) { g1Init(); showScreen('game1'); }
+      else if (n === 2) { g2Init(); showScreen('game2'); }
+      else { g3Init(); showScreen('game3'); }
+    }
 
-  document.addEventListener('mousedown',e=>{if(e.target.closest('#g1-card')){startDrag(e.clientX,e.clientY);e.preventDefault();}});
-  document.addEventListener('mousemove',e=>{moveDrag(e.clientX,e.clientY);});
-  document.addEventListener('mouseup',e=>{endDrag(e.clientX,e.clientY);});
-  document.addEventListener('touchstart',e=>{if(e.target.closest('#g1-card')){const t=e.touches[0];startDrag(t.clientX,t.clientY);}},{passive:true});
-  document.addEventListener('touchmove',e=>{if(active){const t=e.touches[0];moveDrag(t.clientX,t.clientY);e.preventDefault();}},{passive:false});
-  document.addEventListener('touchend',e=>{if(active){const t=e.changedTouches[0];endDrag(t.clientX,t.clientY);}});
-})();
+    // ═══════════════════════════════════════════
+    // GAME 1 — DRAG INTO BOX
+    // ═══════════════════════════════════════════
+    const G1Q = [
+      { t: "Insurance agents only sell insurance.", a: "myth", exp: "Agents advise on full financial planning for life!", s: '"Now I build life plans, not just sell policies."', n: "– Tim, MDRT" },
+      { t: "Income as an insurance agent is limited.", a: "myth", exp: "Top agents can earn far more than a corporate salary.", s: '"Year 5, I doubled my old corporate salary."', n: "– Mark, MDRT" },
+      { t: "You need to be extroverted to succeed.", a: "myth", exp: "Many top agents are great listeners — not loud talkers.", s: '"I\'m quiet by nature. Clients trust me for it."', n: "– Kanya, Agent" },
+      { t: "Insurance agents can set their own working hours.", a: "truth", exp: "Flexible schedule is one of the biggest perks!", s: '"I pick up my kids every day. No boss says no."', n: "– Nong, Top Agent" },
+      { t: "You can build your own business as an agent.", a: "truth", exp: "Agents grow their own client base and team over time.", s: '"I lead a team of 12 now. It\'s my own business."', n: "– Arm, Agency Leader" },
+      { t: "Anyone can become a successful insurance agent.", a: "truth", exp: "With the right training and mindset, anyone can thrive.", s: '"I was a teacher before. Best career switch ever."', n: "– Ploy, 5-yr Agent" },
+    ];
+    let g1Cur = 0, g1Score = 0, g1TVal = 25, g1Int = null, g1Done = false;
 
-// ═══════════════════════════════════════════
-// GAME 2 — VALUES + REAL AGENTS
-// ═══════════════════════════════════════════
-const G2V=[
-  {ic:'🕊️',n:'Freedom'},{ic:'🌍',n:'Impact'},{ic:'📈',n:'Growth'},
-  {ic:'📚',n:'Learning'},{ic:'🏆',n:'Leadership'},{ic:'💰',n:'High Income'},
-  {ic:'⚡',n:'Flexibility'},{ic:'🎖️',n:'Recognition'},{ic:'🎯',n:'Purpose'},
-  {ic:'🚀',n:'Entrepreneurship'},{ic:'🤝',n:'People Skills'},{ic:'💡',n:'Problem Solver'},
-  {ic:'🎨',n:'Creativity'},{ic:'🔥',n:'Challenge'},{ic:'❤️',n:'Empathy'},
-  {ic:'👥',n:'Teamwork'},{ic:'💬',n:'Communication'},{ic:'⚙️',n:'Discipline'},
-  {ic:'✨',n:'Passion'},{ic:'🌟',n:'Independence'},
-];
-const G2AGENTS=[
-  {em:'👩',n:'Fah Siriporn',ttl:'MDRT Agent · 6 Years at FWD',vals:['Freedom','Flexibility','Independence','Empathy','Growth'],
-   quote:'ก่อนจะมาเป็น agent ฉันทำงาน 9-5 ทุกวัน ตอนนี้ฉันเป็นเจ้าของเวลาตัวเอง และยังถึง MDRT ทุกปี',
-   vid:'Fah — From 9-5 to Freedom (45s)',full:'Freedom was the biggest reason I left my corporate job. I now set my own hours, pick up my kids, and still hit MDRT every single year.'},
-  {em:'👨',n:'Mark Thanakorn',ttl:'Top Agency Leader · 8 Years at FWD',vals:['Leadership','Entrepreneurship','High Income','Challenge','Growth'],
-   quote:'ผมเริ่มจากศูนย์ ตอนนี้มีทีม 30 คน รายได้เกิน MD ของบริษัทเก่าผมไปมากแล้ว',
-   vid:'Mark — Building an Agency from Zero (60s)',full:'Building my agency felt like running my own startup. The challenge and the financial reward are both very, very real.'},
-  {em:'👩',n:'Pim Nalinee',ttl:'Financial Consultant · 4 Years at FWD',vals:['Purpose','Impact','Empathy','Communication','Learning'],
-   quote:'ทุกครั้งที่ช่วย client วางแผนชีวิต รู้สึกว่าตัวเองมีความหมายมากกว่าตอนเป็นครู',
-   vid:'Pim — Finding Purpose in Finance (50s)',full:'I came from teaching. Helping families plan their futures gives me the same sense of impact — but with much better income and growth.'},
-  {em:'👨',n:'Arm Vichit',ttl:'Unit Manager · 5 Years at FWD',vals:['Teamwork','People Skills','Leadership','Recognition','Discipline'],
-   quote:'คนบอกว่าขายประกันต้องเก่งพูด แต่จริงๆ แค่ฟังให้ดีพอแล้ว ทีมผมเป็นพิสูจน์',
-   vid:'Arm — The Power of Listening (55s)',full:'Leading a team that consistently hits targets gave me a sense of achievement I never had in my old 9-to-5. Listening is the real superpower.'},
-  {em:'👩',n:'Nong Parichat',ttl:'Agency Builder · 7 Years at FWD',vals:['Creativity','Passion','Independence','Flexibility','Entrepreneurship'],
-   quote:'ฉัน creative มาก ไม่ชอบถูก routine จำกัด FWD ให้อิสระในการสร้างแบรนด์ตัวเอง',
-   vid:'Nong — Creative Path to the Top (40s)',full:'Every client relationship is different. I get to be creative with my approach, my marketing, and my team culture. No two days are the same.'},
-  {em:'👨',n:'Krit Supachai',ttl:'MDRT Top of Table · 10 Years at FWD',vals:['High Income','Discipline','Purpose','Challenge','Growth'],
-   quote:'ผม engineer เก่า ผมสร้างระบบ data-driven ทำให้ได้ Top of Table 3 ปีซ้อน',
-   vid:'Krit — Engineer Turned Top Agent (70s)',full:'I treat my agency like an engineering problem. Data, systems, and continuous improvement — that is exactly how I reached Top of Table 3 years in a row.'},
-];
-let g2Sel=[];
-function g2Init(){
-  g2Sel=[];
-  document.getElementById('g2-quiz').style.display='block';
-  document.getElementById('g2-result').className='g2-result';
-  document.getElementById('g2-count').textContent='0';
-  document.getElementById('g2-pills').innerHTML='';
-  document.getElementById('g2-submit').disabled=true;
-  const grid=document.getElementById('g2-grid');grid.innerHTML='';
-  G2V.forEach((v,i)=>{
-    const b=document.createElement('div');b.className='val-btn';b.dataset.i=i;
-    b.innerHTML='<div class="val-icon">'+v.ic+'</div><div class="val-name">'+v.n+'</div>';
-    b.onclick=()=>g2Toggle(i,b);grid.appendChild(b);
-  });
-}
-function g2Toggle(i,btn){
-  const nm=G2V[i].n;
-  if(btn.classList.contains('selected')){g2Sel=g2Sel.filter(x=>x!==nm);btn.classList.remove('selected');}
-  else{if(g2Sel.length>=5)return;g2Sel.push(nm);btn.classList.add('selected');}
-  document.getElementById('g2-count').textContent=g2Sel.length;
-  document.getElementById('g2-submit').disabled=g2Sel.length<5;
-  const pills=document.getElementById('g2-pills');pills.innerHTML='';
-  g2Sel.forEach(v=>{const p=document.createElement('div');p.className='pill';p.innerHTML=v+' <button onclick="g2Remove(\''+v+'\')">×</button>';pills.appendChild(p);});
-  document.querySelectorAll('.val-btn').forEach(b=>b.classList.toggle('vdisabled',g2Sel.length>=5&&!b.classList.contains('selected')));
-}
-function g2Remove(nm){const b=Array.from(document.querySelectorAll('.val-btn')).find(x=>G2V[parseInt(x.dataset.i)].n===nm);if(b)g2Toggle(parseInt(b.dataset.i),b);}
-function g2Submit(){
-  const scored=G2AGENTS.map(a=>({...a,sc:a.vals.filter(v=>g2Sel.includes(v)).length})).sort((a,b)=>b.sc-a.sc).slice(0,3);
-  document.getElementById('g2-quiz').style.display='none';
-  document.getElementById('g2-result').className='g2-result show';
-  const con=document.getElementById('g2-cards');con.innerHTML='';
-  scored.forEach(a=>{
-    const shared=a.vals.filter(v=>g2Sel.includes(v));
-    const div=document.createElement('div');div.className='agent-card';
-    div.innerHTML=`<div class="agent-avatar">${a.em}</div>
+    function g1GetCard() { return document.getElementById('g1-card'); }
+
+    function g1Init() {
+      g1Cur = 0; g1Score = 0;
+      document.getElementById('g1-over').classList.remove('show');
+      document.getElementById('g1-game-area').style.display = 'block';
+      document.getElementById('g1-next').classList.remove('show');
+      // Create card inside container if not already there
+      const container = document.getElementById('g1-drag-container');
+      if (!document.getElementById('g1-card')) {
+        const card = document.createElement('div');
+        card.className = 'g1-floating-card';
+        card.id = 'g1-card';
+        card.innerHTML = '<div class="qq open">\u201c</div><div class="g1-q-text" id="g1-qtext"></div><div class="qq close">\u201d</div>';
+        container.appendChild(card);
+      }
+      g1Load();
+    }
+
+    function g1Load() {
+      const q = G1Q[g1Cur]; g1Done = false;
+      document.getElementById('g1-qtext').textContent = q.t;
+      document.getElementById('g1-round').textContent = (g1Cur + 1) + '/' + G1Q.length;
+      document.getElementById('g1-story').textContent = q.s;
+      document.getElementById('g1-sname').textContent = q.n;
+      document.getElementById('g1-next').classList.remove('show');
+      ['dz-myth', 'dz-truth'].forEach(id => {
+        document.getElementById(id).classList.remove('dz-hover', 'dz-correct', 'dz-wrong');
+      });
+      ['fb-myth', 'fb-truth'].forEach(id => {
+        const fb = document.getElementById(id); fb.className = 'dz-feedback'; fb.innerHTML = '';
+      });
+      const card = g1GetCard();
+      card.style.display = 'block'; card.style.opacity = '1';
+      card.classList.remove('dragging', 'snap-anim');
+      card.style.transform = 'rotate(0deg)';
+      // Centre card horizontally in the placeholder space (top 120px of container)
+      // Use left/top relative to container
+      card.style.position = 'absolute';
+      setTimeout(() => {
+        const cw = card.offsetWidth || 220;
+        const containerW = document.getElementById('g1-drag-container').offsetWidth || 400;
+        card.style.left = ((containerW - cw) / 2) + 'px';
+        card.style.top = '4px';
+      }, 20);
+      g1UpdateStars();
+      g1StartTimer();
+    }
+
+    function g1StartTimer() {
+      clearInterval(g1Int); g1TVal = 25;
+      g1UpdTimer();
+      g1Int = setInterval(() => { g1TVal--; g1UpdTimer(); if (g1TVal <= 0) { clearInterval(g1Int); if (!g1Done) g1TimeOut(); } }, 1000);
+    }
+    function g1UpdTimer() {
+      const s = String(g1TVal).padStart(2, '0');
+      document.getElementById('g1-timer').textContent = '00:' + s;
+      document.getElementById('g1-tp').className = 'timer-pill' + (g1TVal <= 5 ? ' urgent' : '');
+    }
+    function g1Resolve(choice) {
+      if (g1Done) return; g1Done = true; clearInterval(g1Int);
+      const q = G1Q[g1Cur]; const ok = choice === q.a;
+      if (ok) g1Score++; g1UpdateStars();
+      const fbId = 'fb-' + choice;
+      const dzId = 'dz-' + choice;
+      const fb = document.getElementById(fbId);
+      fb.className = 'dz-feedback show ' + (ok ? 'correct' : 'wrong');
+      fb.innerHTML = (ok ? '✓ CORRECT!' : '✕ WRONG!') + '<div class="dz-feedback-sub">' + q.exp + '</div>';
+      document.getElementById(dzId).classList.add(ok ? 'dz-correct' : 'dz-wrong');
+      // hide card
+      const card = g1GetCard();
+      if (card) { card.style.opacity = '0'; setTimeout(() => { card.style.display = 'none'; card.style.opacity = '1'; }, 300); }
+      document.getElementById('g1-next').classList.add('show');
+    }
+    function g1TimeOut() {
+      g1Done = true;
+      const fb = document.getElementById('fb-myth');
+      fb.className = 'dz-feedback show wrong';
+      fb.innerHTML = '⏱ TIME UP!<div class="dz-feedback-sub">Answer: ' + G1Q[g1Cur].a.toUpperCase() + '</div>';
+      const tc = g1GetCard(); if (tc) tc.style.display = 'none';
+      document.getElementById('g1-next').classList.add('show');
+    }
+    function g1Next() {
+      g1Cur++;
+      if (g1Cur >= G1Q.length) { g1ShowOver(); } else { g1Load(); }
+    }
+    function g1UpdateStars() {
+      const stars = document.querySelectorAll('#g1-stars .star');
+      const lit = Math.round((g1Score / G1Q.length) * 3);
+      stars.forEach((s, i) => s.classList.toggle('lit', i < lit));
+    }
+    function g1ShowOver() {
+      const c = g1GetCard(); if (c) c.style.display = 'none';
+      document.getElementById('g1-game-area').style.display = 'none';
+      const go = document.getElementById('g1-over'); go.classList.add('show');
+      document.getElementById('g1-final').textContent = g1Score + '/' + G1Q.length;
+      const msgs = ['Keep exploring!', 'Good effort!', 'Well done!', 'Outstanding!'];
+      document.getElementById('g1-gmsg').textContent = msgs[Math.min(Math.floor((g1Score / G1Q.length) * 4), 3)];
+    }
+    function g1Restart() {
+      document.getElementById('g1-over').classList.remove('show');
+      document.getElementById('g1-game-area').style.display = 'block';
+      g1Init();
+    }
+
+    // ── DRAG LOGIC (container-relative) ──
+    (function () {
+      let active = false, startCx = 0, startCy = 0, origLeft = 0, origTop = 0;
+      function card() { return document.getElementById('g1-card'); }
+      function con() { return document.getElementById('g1-drag-container'); }
+      function mythZone() { return document.getElementById('dz-myth'); }
+      function truthZone() { return document.getElementById('dz-truth'); }
+
+      function isOver(zoneEl, clientX, clientY) {
+        const r = zoneEl.getBoundingClientRect();
+        return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+      }
+
+      function startDrag(clientX, clientY) {
+        const c = card();
+        if (!c || c.style.display === 'none' || g1Done) return false;
+        active = true;
+        startCx = clientX; startCy = clientY;
+        // origLeft/Top are current CSS left/top (container-relative px)
+        origLeft = parseFloat(c.style.left) || 0;
+        origTop = parseFloat(c.style.top) || 0;
+        c.classList.add('dragging');
+        return true;
+      }
+      function moveDrag(clientX, clientY) {
+        if (!active) return;
+        const c = card();
+        const dx = clientX - startCx, dy = clientY - startCy;
+        c.style.left = (origLeft + dx) + 'px';
+        c.style.top = (origTop + dy) + 'px';
+        const rot = Math.max(-20, Math.min(20, dx * 0.1));
+        c.style.transform = 'rotate(' + rot + 'deg)';
+        mythZone().classList.toggle('dz-hover', isOver(mythZone(), clientX, clientY));
+        truthZone().classList.toggle('dz-hover', isOver(truthZone(), clientX, clientY));
+      }
+      function endDrag(clientX, clientY) {
+        if (!active) return; active = false;
+        const c = card();
+        c.classList.remove('dragging');
+        mythZone().classList.remove('dz-hover');
+        truthZone().classList.remove('dz-hover');
+        if (isOver(mythZone(), clientX, clientY)) {
+          g1Resolve('myth');
+        } else if (isOver(truthZone(), clientX, clientY)) {
+          g1Resolve('truth');
+        } else {
+          // snap back to original centre position
+          c.classList.add('snap-anim');
+          const cw = c.offsetWidth || 220;
+          const containerW = con().offsetWidth || 400;
+          c.style.left = ((containerW - cw) / 2) + 'px';
+          c.style.top = '4px';
+          c.style.transform = 'rotate(0deg)';
+          setTimeout(() => c.classList.remove('snap-anim'), 240);
+        }
+      }
+
+      document.addEventListener('mousedown', e => { if (e.target.closest('#g1-card')) { startDrag(e.clientX, e.clientY); e.preventDefault(); } });
+      document.addEventListener('mousemove', e => { moveDrag(e.clientX, e.clientY); });
+      document.addEventListener('mouseup', e => { endDrag(e.clientX, e.clientY); });
+      document.addEventListener('touchstart', e => { if (e.target.closest('#g1-card')) { const t = e.touches[0]; startDrag(t.clientX, t.clientY); } }, { passive: true });
+      document.addEventListener('touchmove', e => { if (active) { const t = e.touches[0]; moveDrag(t.clientX, t.clientY); e.preventDefault(); } }, { passive: false });
+      document.addEventListener('touchend', e => { if (active) { const t = e.changedTouches[0]; endDrag(t.clientX, t.clientY); } });
+    })();
+
+    // ═══════════════════════════════════════════
+    // GAME 2 — VALUES + REAL AGENTS
+    // ═══════════════════════════════════════════
+    const G2V = [
+      { ic: '🕊️', n: 'Freedom' }, { ic: '🌍', n: 'Impact' }, { ic: '📈', n: 'Growth' },
+      { ic: '📚', n: 'Learning' }, { ic: '🏆', n: 'Leadership' }, { ic: '💰', n: 'High Income' },
+      { ic: '⚡', n: 'Flexibility' }, { ic: '🎖️', n: 'Recognition' }, { ic: '🎯', n: 'Purpose' },
+      { ic: '🚀', n: 'Entrepreneurship' }, { ic: '🤝', n: 'People Skills' }, { ic: '💡', n: 'Problem Solver' },
+      { ic: '🎨', n: 'Creativity' }, { ic: '🔥', n: 'Challenge' }, { ic: '❤️', n: 'Empathy' },
+      { ic: '👥', n: 'Teamwork' }, { ic: '💬', n: 'Communication' }, { ic: '⚙️', n: 'Discipline' },
+      { ic: '✨', n: 'Passion' }, { ic: '🌟', n: 'Independence' },
+    ];
+    const G2AGENTS = [
+      {
+        em: '👩', n: 'Fah Siriporn', ttl: 'MDRT Agent · 6 Years at FWD', vals: ['Freedom', 'Flexibility', 'Independence', 'Empathy', 'Growth'],
+        quote: 'ก่อนจะมาเป็น agent ฉันทำงาน 9-5 ทุกวัน ตอนนี้ฉันเป็นเจ้าของเวลาตัวเอง และยังถึง MDRT ทุกปี',
+        vid: 'Fah — From 9-5 to Freedom (45s)', full: 'Freedom was the biggest reason I left my corporate job. I now set my own hours, pick up my kids, and still hit MDRT every single year.'
+      },
+      {
+        em: '👨', n: 'Mark Thanakorn', ttl: 'Top Agency Leader · 8 Years at FWD', vals: ['Leadership', 'Entrepreneurship', 'High Income', 'Challenge', 'Growth'],
+        quote: 'ผมเริ่มจากศูนย์ ตอนนี้มีทีม 30 คน รายได้เกิน MD ของบริษัทเก่าผมไปมากแล้ว',
+        vid: 'Mark — Building an Agency from Zero (60s)', full: 'Building my agency felt like running my own startup. The challenge and the financial reward are both very, very real.'
+      },
+      {
+        em: '👩', n: 'Pim Nalinee', ttl: 'Financial Consultant · 4 Years at FWD', vals: ['Purpose', 'Impact', 'Empathy', 'Communication', 'Learning'],
+        quote: 'ทุกครั้งที่ช่วย client วางแผนชีวิต รู้สึกว่าตัวเองมีความหมายมากกว่าตอนเป็นครู',
+        vid: 'Pim — Finding Purpose in Finance (50s)', full: 'I came from teaching. Helping families plan their futures gives me the same sense of impact — but with much better income and growth.'
+      },
+      {
+        em: '👨', n: 'Arm Vichit', ttl: 'Unit Manager · 5 Years at FWD', vals: ['Teamwork', 'People Skills', 'Leadership', 'Recognition', 'Discipline'],
+        quote: 'คนบอกว่าขายประกันต้องเก่งพูด แต่จริงๆ แค่ฟังให้ดีพอแล้ว ทีมผมเป็นพิสูจน์',
+        vid: 'Arm — The Power of Listening (55s)', full: 'Leading a team that consistently hits targets gave me a sense of achievement I never had in my old 9-to-5. Listening is the real superpower.'
+      },
+      {
+        em: '👩', n: 'Nong Parichat', ttl: 'Agency Builder · 7 Years at FWD', vals: ['Creativity', 'Passion', 'Independence', 'Flexibility', 'Entrepreneurship'],
+        quote: 'ฉัน creative มาก ไม่ชอบถูก routine จำกัด FWD ให้อิสระในการสร้างแบรนด์ตัวเอง',
+        vid: 'Nong — Creative Path to the Top (40s)', full: 'Every client relationship is different. I get to be creative with my approach, my marketing, and my team culture. No two days are the same.'
+      },
+      {
+        em: '👨', n: 'Krit Supachai', ttl: 'MDRT Top of Table · 10 Years at FWD', vals: ['High Income', 'Discipline', 'Purpose', 'Challenge', 'Growth'],
+        quote: 'ผม engineer เก่า ผมสร้างระบบ data-driven ทำให้ได้ Top of Table 3 ปีซ้อน',
+        vid: 'Krit — Engineer Turned Top Agent (70s)', full: 'I treat my agency like an engineering problem. Data, systems, and continuous improvement — that is exactly how I reached Top of Table 3 years in a row.'
+      },
+    ];
+    let g2Sel = [];
+    function g2Init() {
+      g2Sel = [];
+      document.getElementById('g2-quiz').style.display = 'block';
+      document.getElementById('g2-result').className = 'g2-result';
+      document.getElementById('g2-count').textContent = '0';
+      document.getElementById('g2-pills').innerHTML = '';
+      document.getElementById('g2-submit').disabled = true;
+      const grid = document.getElementById('g2-grid'); grid.innerHTML = '';
+      G2V.forEach((v, i) => {
+        const b = document.createElement('div'); b.className = 'val-btn'; b.dataset.i = i;
+        b.innerHTML = '<div class="val-icon">' + v.ic + '</div><div class="val-name">' + v.n + '</div>';
+        b.onclick = () => g2Toggle(i, b); grid.appendChild(b);
+      });
+    }
+    function g2Toggle(i, btn) {
+      const nm = G2V[i].n;
+      if (btn.classList.contains('selected')) { g2Sel = g2Sel.filter(x => x !== nm); btn.classList.remove('selected'); }
+      else { if (g2Sel.length >= 5) return; g2Sel.push(nm); btn.classList.add('selected'); }
+      document.getElementById('g2-count').textContent = g2Sel.length;
+      document.getElementById('g2-submit').disabled = g2Sel.length < 5;
+      const pills = document.getElementById('g2-pills'); pills.innerHTML = '';
+      g2Sel.forEach(v => { const p = document.createElement('div'); p.className = 'pill'; p.innerHTML = v + ' <button onclick="g2Remove(\'' + v + '\')">×</button>'; pills.appendChild(p); });
+      document.querySelectorAll('.val-btn').forEach(b => b.classList.toggle('vdisabled', g2Sel.length >= 5 && !b.classList.contains('selected')));
+    }
+    function g2Remove(nm) { const b = Array.from(document.querySelectorAll('.val-btn')).find(x => G2V[parseInt(x.dataset.i)].n === nm); if (b) g2Toggle(parseInt(b.dataset.i), b); }
+    function g2Submit() {
+      const scored = G2AGENTS.map(a => ({ ...a, sc: a.vals.filter(v => g2Sel.includes(v)).length })).sort((a, b) => b.sc - a.sc).slice(0, 3);
+      document.getElementById('g2-quiz').style.display = 'none';
+      document.getElementById('g2-result').className = 'g2-result show';
+      const con = document.getElementById('g2-cards'); con.innerHTML = '';
+      scored.forEach(a => {
+        const shared = a.vals.filter(v => g2Sel.includes(v));
+        const div = document.createElement('div'); div.className = 'agent-card';
+        div.innerHTML = `<div class="agent-avatar">${a.em}</div>
       <div style="flex:1">
         <div class="agent-name">${a.n}</div>
         <div class="agent-ttl">${a.ttl}</div>
         <div class="agent-quote">"${a.quote}"</div>
-        <div class="agent-shared-vals">${shared.map(v=>'<span class="aval-tag">'+v+'</span>').join('')}</div>
-        <button class="watch-vid-btn" onclick='openModal("${a.n}","${a.vid}","${a.full.replace(/"/g,"&quot;")}")'>
+        <div class="agent-shared-vals">${shared.map(v => '<span class="aval-tag">' + v + '</span>').join('')}</div>
+        <button class="watch-vid-btn" onclick='openModal("${a.n}","${a.vid}","${a.full.replace(/"/g, "&quot;")}")'>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="#0d0d1a"><polygon points="5,3 19,12 5,21"/></svg>
           Watch Story
         </button>
       </div>`;
-    con.appendChild(div);
-  });
-}
-function g2Restart(){g2Init();}
-function openModal(nm,vid,quote){
-  document.getElementById('m-agent-name').textContent=nm;
-  document.getElementById('m-vid-title').textContent=vid;
-  document.getElementById('m-quote').textContent=quote;
-  document.getElementById('vid-modal').classList.add('show');
-}
-function closeModal(){document.getElementById('vid-modal').classList.remove('show');}
+        con.appendChild(div);
+      });
+    }
+    function g2Restart() { g2Init(); }
+    function openModal(nm, vid, quote) {
+      document.getElementById('m-agent-name').textContent = nm;
+      document.getElementById('m-vid-title').textContent = vid;
+      document.getElementById('m-quote').textContent = quote;
+      document.getElementById('vid-modal').classList.add('show');
+    }
+    function closeModal() { document.getElementById('vid-modal').classList.remove('show'); }
 
-// ═══════════════════════════════════════════
-// GAME 3 — PERSONALITY QUIZ + SVG CHARACTERS
-// ═══════════════════════════════════════════
-const G3Q=[
-  {q:"What do people usually say about you?",o:[{e:'❤️',l:'A',t:"You're easy to talk to and understand others."},{e:'🚩',l:'B',t:"You're determined and get things done."},{e:'🧠',l:'C',t:"You think logically and solve problems."},{e:'💡',l:'D',t:"You're creative and full of ideas."}],m:['connector','achiever','strategist','explorer']},
-  {q:"What motivates you most at work?",o:[{e:'🤝',l:'A',t:"Helping others and making a real difference."},{e:'💰',l:'B',t:"Earning more and reaching financial goals."},{e:'📊',l:'C',t:"Solving complex challenges efficiently."},{e:'🌍',l:'D',t:"Freedom to explore new ideas and paths."}],m:['connector','achiever','strategist','explorer']},
-  {q:"How do you usually make decisions?",o:[{e:'💬',l:'A',t:"I talk to others and consider how they feel."},{e:'🎯',l:'B',t:"I focus on the fastest path to the result."},{e:'📋',l:'C',t:"I gather data and analyze carefully."},{e:'🎲',l:'D',t:"I trust my gut and go with the flow."}],m:['connector','achiever','strategist','explorer']},
-  {q:"What kind of environment do you thrive in?",o:[{e:'👥',l:'A',t:"Team-based, collaborative, and social."},{e:'🏆',l:'B',t:"Competitive, goal-driven, results-focused."},{e:'🔬',l:'C',t:"Structured, analytical, and organized."},{e:'🌱',l:'D',t:"Flexible, dynamic, and ever-changing."}],m:['connector','achiever','strategist','explorer']},
-  {q:"How do you handle setbacks?",o:[{e:'🤗',l:'A',t:"I lean on people I trust and bounce back together."},{e:'💪',l:'B',t:"I double down and push harder toward the goal."},{e:'🔍',l:'C',t:"I analyze what went wrong and adjust the plan."},{e:'🔄',l:'D',t:"I pivot quickly and try a completely new approach."}],m:['connector','achiever','strategist','explorer']},
-  {q:"What's your biggest dream?",o:[{e:'🏡',l:'A',t:"To build a meaningful community around me."},{e:'🚗',l:'B',t:"To achieve financial freedom and live big."},{e:'🏗️',l:'C',t:"To create a legacy that stands the test of time."},{e:'✈️',l:'D',t:"To experience the world on my own terms."}],m:['connector','achiever','builder','explorer']},
-  {q:"How do you prefer to grow?",o:[{e:'🗣️',l:'A',t:"By learning from conversations and relationships."},{e:'📈',l:'B',t:"By hitting targets and measuring my progress."},{e:'📚',l:'C',t:"By studying deeply and mastering my craft."},{e:'🧪',l:'D',t:"By experimenting and learning through doing."}],m:['connector','achiever','strategist','explorer']},
-  {q:"What role do you naturally take in a group?",o:[{e:'🌟',l:'A',t:"The encourager who brings everyone together."},{e:'⚡',l:'B',t:"The driver who pushes toward the finish line."},{e:'🗺️',l:'C',t:"The planner who maps out the strategy."},{e:'💫',l:'D',t:"The innovator who brings fresh ideas."}],m:['inspirer','achiever','strategist','explorer']},
-  {q:"What does success look like to you?",o:[{e:'💞',l:'A',t:"Impacting lives and being someone others rely on."},{e:'🏅',l:'B',t:"Reaching the top and being recognized for it."},{e:'⚙️',l:'C',t:"Running a system that works efficiently."},{e:'🎨',l:'D',t:"Creating something original that's truly mine."}],m:['inspirer','achiever','builder','explorer']},
-  {q:"If you joined FWD, what would excite you most?",o:[{e:'🤲',l:'A',t:"Helping families protect and plan for the future."},{e:'💵',l:'B',t:"Unlimited earning potential based on my effort."},{e:'🏢',l:'C',t:"Building an agency with long-term impact."},{e:'🗓️',l:'D',t:"Owning my schedule and working independently."}],m:['connector','achiever','builder','explorer']},
-];
+    // ═══════════════════════════════════════════
+    // GAME 3 — PERSONALITY QUIZ + SVG CHARACTERS
+    // ═══════════════════════════════════════════
+    const G3Q = [
+      { q: "What do people usually say about you?", o: [{ e: '❤️', l: 'A', t: "You're easy to talk to and understand others." }, { e: '🚩', l: 'B', t: "You're determined and get things done." }, { e: '🧠', l: 'C', t: "You think logically and solve problems." }, { e: '💡', l: 'D', t: "You're creative and full of ideas." }], m: ['connector', 'achiever', 'strategist', 'explorer'] },
+      { q: "What motivates you most at work?", o: [{ e: '🤝', l: 'A', t: "Helping others and making a real difference." }, { e: '💰', l: 'B', t: "Earning more and reaching financial goals." }, { e: '📊', l: 'C', t: "Solving complex challenges efficiently." }, { e: '🌍', l: 'D', t: "Freedom to explore new ideas and paths." }], m: ['connector', 'achiever', 'strategist', 'explorer'] },
+      { q: "How do you usually make decisions?", o: [{ e: '💬', l: 'A', t: "I talk to others and consider how they feel." }, { e: '🎯', l: 'B', t: "I focus on the fastest path to the result." }, { e: '📋', l: 'C', t: "I gather data and analyze carefully." }, { e: '🎲', l: 'D', t: "I trust my gut and go with the flow." }], m: ['connector', 'achiever', 'strategist', 'explorer'] },
+      { q: "What kind of environment do you thrive in?", o: [{ e: '👥', l: 'A', t: "Team-based, collaborative, and social." }, { e: '🏆', l: 'B', t: "Competitive, goal-driven, results-focused." }, { e: '🔬', l: 'C', t: "Structured, analytical, and organized." }, { e: '🌱', l: 'D', t: "Flexible, dynamic, and ever-changing." }], m: ['connector', 'achiever', 'strategist', 'explorer'] },
+      { q: "How do you handle setbacks?", o: [{ e: '🤗', l: 'A', t: "I lean on people I trust and bounce back together." }, { e: '💪', l: 'B', t: "I double down and push harder toward the goal." }, { e: '🔍', l: 'C', t: "I analyze what went wrong and adjust the plan." }, { e: '🔄', l: 'D', t: "I pivot quickly and try a completely new approach." }], m: ['connector', 'achiever', 'strategist', 'explorer'] },
+      { q: "What's your biggest dream?", o: [{ e: '🏡', l: 'A', t: "To build a meaningful community around me." }, { e: '🚗', l: 'B', t: "To achieve financial freedom and live big." }, { e: '🏗️', l: 'C', t: "To create a legacy that stands the test of time." }, { e: '✈️', l: 'D', t: "To experience the world on my own terms." }], m: ['connector', 'achiever', 'builder', 'explorer'] },
+      { q: "How do you prefer to grow?", o: [{ e: '🗣️', l: 'A', t: "By learning from conversations and relationships." }, { e: '📈', l: 'B', t: "By hitting targets and measuring my progress." }, { e: '📚', l: 'C', t: "By studying deeply and mastering my craft." }, { e: '🧪', l: 'D', t: "By experimenting and learning through doing." }], m: ['connector', 'achiever', 'strategist', 'explorer'] },
+      { q: "What role do you naturally take in a group?", o: [{ e: '🌟', l: 'A', t: "The encourager who brings everyone together." }, { e: '⚡', l: 'B', t: "The driver who pushes toward the finish line." }, { e: '🗺️', l: 'C', t: "The planner who maps out the strategy." }, { e: '💫', l: 'D', t: "The innovator who brings fresh ideas." }], m: ['inspirer', 'achiever', 'strategist', 'explorer'] },
+      { q: "What does success look like to you?", o: [{ e: '💞', l: 'A', t: "Impacting lives and being someone others rely on." }, { e: '🏅', l: 'B', t: "Reaching the top and being recognized for it." }, { e: '⚙️', l: 'C', t: "Running a system that works efficiently." }, { e: '🎨', l: 'D', t: "Creating something original that's truly mine." }], m: ['inspirer', 'achiever', 'builder', 'explorer'] },
+      { q: "If you joined FWD, what would excite you most?", o: [{ e: '🤲', l: 'A', t: "Helping families protect and plan for the future." }, { e: '💵', l: 'B', t: "Unlimited earning potential based on my effort." }, { e: '🏢', l: 'C', t: "Building an agency with long-term impact." }, { e: '🗓️', l: 'D', t: "Owning my schedule and working independently." }], m: ['connector', 'achiever', 'builder', 'explorer'] },
+    ];
 
-const G3ID={
-  connector:{
-    nm:'THE CONNECTOR',color:'#c084fc',bg:'linear-gradient(145deg,#1a0a2e,#0a102a)',border:'#9333ea',
-    tag:'People are at the heart of everything you do.',
-    desc:'You naturally build relationships, communicate with empathy, and inspire trust. You thrive where you can help others make a real impact.',
-    str:['Communication','Relationship Building','Empathy','People Connection'],
-    paths:['Client Relationship Manager','Financial Consultant','Agency Leader','Recruitment Specialist'],
-    svg:`<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+    const G3ID = {
+      connector: {
+        nm: 'THE CONNECTOR', color: '#c084fc', bg: 'linear-gradient(145deg,#1a0a2e,#0a102a)', border: '#9333ea',
+        tag: 'People are at the heart of everything you do.',
+        desc: 'You naturally build relationships, communicate with empathy, and inspire trust. You thrive where you can help others make a real impact.',
+        str: ['Communication', 'Relationship Building', 'Empathy', 'People Connection'],
+        paths: ['Client Relationship Manager', 'Financial Consultant', 'Agency Leader', 'Recruitment Specialist'],
+        svg: `<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="cg1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#c084fc"/></radialGradient></defs>
 <!-- glow -->
 <circle cx="75" cy="52" r="36" fill="#9333ea" opacity=".15"/>
@@ -755,14 +1959,14 @@ const G3ID={
 <ellipse cx="64" cy="157" rx="10" ry="6" fill="#5b21b6"/>
 <ellipse cx="85" cy="157" rx="10" ry="6" fill="#5b21b6"/>
 </svg>`
-  },
-  achiever:{
-    nm:'THE ACHIEVER',color:'#fbbf24',bg:'linear-gradient(145deg,#1c1000,#2c1800)',border:'#d97706',
-    tag:'You set goals high and make them happen.',
-    desc:'Results and ambition fuel your every move. You thrive on recognition, financial growth, and the thrill of reaching new heights others dare not climb.',
-    str:['Drive','Goal Orientation','Persistence','Results Focused'],
-    paths:['Sales Leader','Unit Manager','Top Producer','MDRT Member'],
-    svg:`<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+      },
+      achiever: {
+        nm: 'THE ACHIEVER', color: '#fbbf24', bg: 'linear-gradient(145deg,#1c1000,#2c1800)', border: '#d97706',
+        tag: 'You set goals high and make them happen.',
+        desc: 'Results and ambition fuel your every move. You thrive on recognition, financial growth, and the thrill of reaching new heights others dare not climb.',
+        str: ['Drive', 'Goal Orientation', 'Persistence', 'Results Focused'],
+        paths: ['Sales Leader', 'Unit Manager', 'Top Producer', 'MDRT Member'],
+        svg: `<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="ag1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fcd34d"/></radialGradient></defs>
 <circle cx="75" cy="52" r="34" fill="#f59e0b" opacity=".15"/>
 <!-- body -->
@@ -799,14 +2003,14 @@ const G3ID={
 <ellipse cx="64" cy="157" rx="10" ry="6" fill="#92400e"/>
 <ellipse cx="85" cy="157" rx="10" ry="6" fill="#92400e"/>
 </svg>`
-  },
-  strategist:{
-    nm:'THE STRATEGIST',color:'#60a5fa',bg:'linear-gradient(145deg,#000820,#001030)',border:'#2563eb',
-    tag:'You analyze, plan, and create strategies.',
-    desc:'Logic and vision are your superpowers. You excel at turning complex challenges into clear, actionable plans that drive results and outlast trends.',
-    str:['Analytical Thinking','Planning','Problem Solving','Decision Making'],
-    paths:['Financial Consultant','Business Planner','Leadership Development','Agency Manager'],
-    svg:`<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+      },
+      strategist: {
+        nm: 'THE STRATEGIST', color: '#60a5fa', bg: 'linear-gradient(145deg,#000820,#001030)', border: '#2563eb',
+        tag: 'You analyze, plan, and create strategies.',
+        desc: 'Logic and vision are your superpowers. You excel at turning complex challenges into clear, actionable plans that drive results and outlast trends.',
+        str: ['Analytical Thinking', 'Planning', 'Problem Solving', 'Decision Making'],
+        paths: ['Financial Consultant', 'Business Planner', 'Leadership Development', 'Agency Manager'],
+        svg: `<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="sg1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#93c5fd"/></radialGradient></defs>
 <circle cx="75" cy="48" r="38" fill="#3b82f6" opacity=".12"/>
 <!-- big brain bump halo -->
@@ -845,14 +2049,14 @@ const G3ID={
 <ellipse cx="65" cy="157" rx="10" ry="6" fill="#1d4ed8"/>
 <ellipse cx="84" cy="157" rx="10" ry="6" fill="#1d4ed8"/>
 </svg>`
-  },
-  explorer:{
-    nm:'THE EXPLORER',color:'#34d399',bg:'linear-gradient(145deg,#001a0a,#001810)',border:'#059669',
-    tag:'You love freedom, change, and new challenges.',
-    desc:'The path less traveled excites you. You adapt quickly, think creatively, and thrive in dynamic environments where others feel uncertain.',
-    str:['Adaptability','Curiosity','Initiative','Resilience'],
-    paths:['Entrepreneur','Business Owner','Independent Advisor','Regional Leader'],
-    svg:`<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+      },
+      explorer: {
+        nm: 'THE EXPLORER', color: '#34d399', bg: 'linear-gradient(145deg,#001a0a,#001810)', border: '#059669',
+        tag: 'You love freedom, change, and new challenges.',
+        desc: 'The path less traveled excites you. You adapt quickly, think creatively, and thrive in dynamic environments where others feel uncertain.',
+        str: ['Adaptability', 'Curiosity', 'Initiative', 'Resilience'],
+        paths: ['Entrepreneur', 'Business Owner', 'Independent Advisor', 'Regional Leader'],
+        svg: `<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="eg1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#6ee7b7"/></radialGradient></defs>
 <circle cx="75" cy="52" r="34" fill="#10b981" opacity=".12"/>
 <!-- adventure hat -->
@@ -890,14 +2094,14 @@ const G3ID={
 <ellipse cx="64" cy="157" rx="10" ry="6" fill="#065f46"/>
 <ellipse cx="85" cy="157" rx="10" ry="6" fill="#065f46"/>
 </svg>`
-  },
-  inspirer:{
-    nm:'THE INSPIRER',color:'#f472b6',bg:'linear-gradient(145deg,#200012,#140020)',border:'#db2777',
-    tag:'You motivate and bring out the best in others.',
-    desc:'Coaching and encouragement come naturally to you. You light up every room and make people believe they can achieve more than they ever imagined.',
-    str:['Inspiration','Coaching','Positive Influence','Vision'],
-    paths:['Mentor','Training Specialist','Team Leader','Motivational Speaker'],
-    svg:`<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+      },
+      inspirer: {
+        nm: 'THE INSPIRER', color: '#f472b6', bg: 'linear-gradient(145deg,#200012,#140020)', border: '#db2777',
+        tag: 'You motivate and bring out the best in others.',
+        desc: 'Coaching and encouragement come naturally to you. You light up every room and make people believe they can achieve more than they ever imagined.',
+        str: ['Inspiration', 'Coaching', 'Positive Influence', 'Vision'],
+        paths: ['Mentor', 'Training Specialist', 'Team Leader', 'Motivational Speaker'],
+        svg: `<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="ig1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#f9a8d4"/></radialGradient></defs>
 <!-- big aura -->
 <circle cx="75" cy="52" r="42" fill="#ec4899" opacity=".1"/>
@@ -939,14 +2143,14 @@ const G3ID={
 <ellipse cx="64" cy="157" rx="10" ry="6" fill="#831843"/>
 <ellipse cx="85" cy="157" rx="10" ry="6" fill="#831843"/>
 </svg>`
-  },
-  builder:{
-    nm:'THE BUILDER',color:'#22d3ee',bg:'linear-gradient(145deg,#001a1a,#001020)',border:'#0891b2',
-    tag:'You build teams, systems, and legacies.',
-    desc:"You think long-term and love creating structures that scale. You're the one who turns vision into reality and inspires others to build alongside you.",
-    str:['Leadership','Team Development','Organization','Execution'],
-    paths:['Agency Builder','Business Developer','General Manager','Regional Director'],
-    svg:`<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+      },
+      builder: {
+        nm: 'THE BUILDER', color: '#22d3ee', bg: 'linear-gradient(145deg,#001a1a,#001020)', border: '#0891b2',
+        tag: 'You build teams, systems, and legacies.',
+        desc: "You think long-term and love creating structures that scale. You're the one who turns vision into reality and inspires others to build alongside you.",
+        str: ['Leadership', 'Team Development', 'Organization', 'Execution'],
+        paths: ['Agency Builder', 'Business Developer', 'General Manager', 'Regional Director'],
+        svg: `<svg width="150" height="170" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="bg1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#cffafe"/><stop offset="100%" stop-color="#67e8f9"/></radialGradient></defs>
 <circle cx="75" cy="52" r="34" fill="#06b6d4" opacity=".12"/>
 <!-- hard hat -->
@@ -984,56 +2188,56 @@ const G3ID={
 <ellipse cx="64" cy="157" rx="10" ry="6" fill="#0e7490"/>
 <ellipse cx="85" cy="157" rx="10" ry="6" fill="#0e7490"/>
 </svg>`
-  }
-};
+      }
+    };
 
-let g3Cur=0,g3Scores={},g3TVal=75,g3Int=null,g3Sel=null;
-function g3Init(){
-  g3Cur=0;g3Scores={connector:0,achiever:0,strategist:0,explorer:0,inspirer:0,builder:0};g3Sel=null;
-  document.getElementById('g3-quiz').style.display='block';
-  const res=document.getElementById('g3-result');res.className='g3-result';res.innerHTML='';
-  g3Load();
-}
-function g3Load(){
-  const q=G3Q[g3Cur];g3Sel=null;
-  document.getElementById('g3-qtag').textContent='QUESTION '+(g3Cur+1)+' / '+G3Q.length;
-  document.getElementById('g3-prog').style.width=((g3Cur+1)/G3Q.length*100)+'%';
-  document.getElementById('g3-qtext').textContent=q.q;
-  document.getElementById('g3-next').disabled=true;
-  const grid=document.getElementById('g3-opts');grid.innerHTML='';
-  q.o.forEach((o,i)=>{
-    const b=document.createElement('div');b.className='opt-btn';
-    b.innerHTML='<div class="opt-em">'+o.e+'</div><div><div class="opt-lbl">'+o.l+'</div><div class="opt-txt">'+o.t+'</div></div>';
-    b.onclick=()=>{document.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');g3Sel=q.m[i];document.getElementById('g3-next').disabled=false;};
-    grid.appendChild(b);
-  });
-  g3StartTimer();
-}
-function g3StartTimer(){
-  clearInterval(g3Int);g3TVal=75;g3UpdTimer();
-  g3Int=setInterval(()=>{g3TVal--;g3UpdTimer();if(g3TVal<=0){clearInterval(g3Int);g3Next();}},1000);
-}
-function g3UpdTimer(){
-  const m=Math.floor(g3TVal/60),s=String(g3TVal%60).padStart(2,'0');
-  document.getElementById('g3-timer').textContent=m+':'+s;
-  document.getElementById('g3-tp').className='q-timer-pill'+(g3TVal<=10?' urgent':'');
-}
-function g3Next(){
-  clearInterval(g3Int);
-  if(g3Sel)g3Scores[g3Sel]=(g3Scores[g3Sel]||0)+1;
-  g3Cur++;
-  if(g3Cur>=G3Q.length){g3ShowResult();}else{g3Load();}
-}
-function g3ShowResult(){
-  document.getElementById('g3-quiz').style.display='none';
-  let best='connector',bs=0;
-  Object.entries(g3Scores).forEach(([k,v])=>{if(v>bs){bs=v;best=k;}});
-  const id=G3ID[best];
-  const pathsHtml=id.paths.map((p,i)=>`<div class="path-item"><div class="path-nm">${['👥','💼','🏆','🌟'][i]} ${p}</div><div class="path-arr" style="color:${id.color}">›</div></div>`).join('');
-  const strHtml=id.str.map(s=>`<div class="sc-s-tag">${s}</div>`).join('');
-  const res=document.getElementById('g3-result');
-  res.className='g3-result show';
-  res.innerHTML=`
+    let g3Cur = 0, g3Scores = {}, g3TVal = 75, g3Int = null, g3Sel = null;
+    function g3Init() {
+      g3Cur = 0; g3Scores = { connector: 0, achiever: 0, strategist: 0, explorer: 0, inspirer: 0, builder: 0 }; g3Sel = null;
+      document.getElementById('g3-quiz').style.display = 'block';
+      const res = document.getElementById('g3-result'); res.className = 'g3-result'; res.innerHTML = '';
+      g3Load();
+    }
+    function g3Load() {
+      const q = G3Q[g3Cur]; g3Sel = null;
+      document.getElementById('g3-qtag').textContent = 'QUESTION ' + (g3Cur + 1) + ' / ' + G3Q.length;
+      document.getElementById('g3-prog').style.width = ((g3Cur + 1) / G3Q.length * 100) + '%';
+      document.getElementById('g3-qtext').textContent = q.q;
+      document.getElementById('g3-next').disabled = true;
+      const grid = document.getElementById('g3-opts'); grid.innerHTML = '';
+      q.o.forEach((o, i) => {
+        const b = document.createElement('div'); b.className = 'opt-btn';
+        b.innerHTML = '<div class="opt-em">' + o.e + '</div><div><div class="opt-lbl">' + o.l + '</div><div class="opt-txt">' + o.t + '</div></div>';
+        b.onclick = () => { document.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); g3Sel = q.m[i]; document.getElementById('g3-next').disabled = false; };
+        grid.appendChild(b);
+      });
+      g3StartTimer();
+    }
+    function g3StartTimer() {
+      clearInterval(g3Int); g3TVal = 75; g3UpdTimer();
+      g3Int = setInterval(() => { g3TVal--; g3UpdTimer(); if (g3TVal <= 0) { clearInterval(g3Int); g3Next(); } }, 1000);
+    }
+    function g3UpdTimer() {
+      const m = Math.floor(g3TVal / 60), s = String(g3TVal % 60).padStart(2, '0');
+      document.getElementById('g3-timer').textContent = m + ':' + s;
+      document.getElementById('g3-tp').className = 'q-timer-pill' + (g3TVal <= 10 ? ' urgent' : '');
+    }
+    function g3Next() {
+      clearInterval(g3Int);
+      if (g3Sel) g3Scores[g3Sel] = (g3Scores[g3Sel] || 0) + 1;
+      g3Cur++;
+      if (g3Cur >= G3Q.length) { g3ShowResult(); } else { g3Load(); }
+    }
+    function g3ShowResult() {
+      document.getElementById('g3-quiz').style.display = 'none';
+      let best = 'connector', bs = 0;
+      Object.entries(g3Scores).forEach(([k, v]) => { if (v > bs) { bs = v; best = k; } });
+      const id = G3ID[best];
+      const pathsHtml = id.paths.map((p, i) => `<div class="path-item"><div class="path-nm">${['👥', '💼', '🏆', '🌟'][i]} ${p}</div><div class="path-arr" style="color:${id.color}">›</div></div>`).join('');
+      const strHtml = id.str.map(s => `<div class="sc-s-tag">${s}</div>`).join('');
+      const res = document.getElementById('g3-result');
+      res.className = 'g3-result show';
+      res.innerHTML = `
     <div class="share-card" id="share-card" style="background:${id.bg};border:2px solid ${id.border};">
       <div class="sc-inner">
         <div class="sc-you-are">YOU ARE</div>
@@ -1055,15 +2259,16 @@ function g3ShowResult(){
       <button class="rb-ol" onclick="g3Restart()">↺ Retake Quiz</button>
       <button class="rb-fill" onclick="goHome()">🏠 Home</button>
     </div>`;
-}
-function g3Restart(){g3Init();}
-function doShare(nm){
-  if(navigator.share){navigator.share({title:'FWD Future Me',text:'I am '+nm+' — Grab Your Future! #GrabYourFuture',url:window.location.href});}
-  else{copyTag();}
-}
-function copyTag(){
-  if(navigator.clipboard){navigator.clipboard.writeText('#GrabYourFuture #FWDFutureMe').then(()=>alert('Hashtags copied! 🎉'));}
-}
-</script>
+    }
+    function g3Restart() { g3Init(); }
+    function doShare(nm) {
+      if (navigator.share) { navigator.share({ title: 'FWD Future Me', text: 'I am ' + nm + ' — Grab Your Future! #GrabYourFuture', url: window.location.href }); }
+      else { copyTag(); }
+    }
+    function copyTag() {
+      if (navigator.clipboard) { navigator.clipboard.writeText('#GrabYourFuture #FWDFutureMe').then(() => alert('Hashtags copied! 🎉')); }
+    }
+  </script>
 </body>
+
 </html>
